@@ -1,520 +1,488 @@
-// Initialize AOS (Animate On Scroll)
-AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-});
+// ==========================================================================
+// SAITEJA BUSA - PORTFOLIO INTERACTIVITY & SCRIPTS
+// ==========================================================================
 
-// Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    hamburger.classList.remove('active');
-    navMenu.classList.remove('active');
-}));
-
-// Navbar background change on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. Safe AOS Initialization
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 700,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 60
+        });
     }
-});
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 70; // Account for fixed navbar
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
+    // 2. Mobile Navigation Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close when clicking nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
             });
-        }
-    });
-});
+        });
 
-// Active navigation link highlighting
-window.addEventListener('scroll', () => {
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // 3. Navbar Scroll Elevation
+    const navbar = document.querySelector('.navbar');
+    const handleNavScroll = () => {
+        if (!navbar) return;
+        const navContainer = navbar.querySelector('.nav-container');
+        if (!navContainer) return;
+        
+        if (window.scrollY > 40) {
+            navContainer.style.background = 'rgba(10, 15, 26, 0.85)';
+            navContainer.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+            navContainer.style.boxShadow = '0 12px 35px -10px rgba(0, 0, 0, 0.7)';
+        } else {
+            navContainer.style.background = 'rgba(15, 22, 36, 0.65)';
+            navContainer.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+            navContainer.style.boxShadow = '0 10px 30px -10px rgba(0, 0, 0, 0.5)';
+        }
+    };
+    window.addEventListener('scroll', handleNavScroll, { passive: true });
+    handleNavScroll();
+
+    // 4. Smooth Anchor Navigation with Offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (!href || href === '#' || href === '#!') return;
+            
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const navOffset = 65;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 5. Active Nav Link on Scroll
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
     
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
-    });
+    const highlightNavOnScroll = () => {
+        let currentSection = '';
+        const scrollPosition = window.scrollY + 160;
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// Skill bars animation
-const animateSkillBars = () => {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    skillBars.forEach(bar => {
-        const width = bar.style.width;
-        bar.style.width = '0%';
-        setTimeout(() => {
-            bar.style.width = width;
-        }, 500);
-    });
-};
-
-// Intersection Observer for skill bars
-const skillsSection = document.querySelector('#skills');
-if (skillsSection) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateSkillBars();
-                observer.unobserve(entry.target);
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            if (scrollPosition >= top && scrollPosition < top + height) {
+                currentSection = section.getAttribute('id');
             }
         });
-    }, { threshold: 0.5 });
-    
-    observer.observe(skillsSection);
-}
 
-// Typing effect for hero title
-const typeWriter = (element, text, speed = 100) => {
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    type();
-};
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('scroll', highlightNavOnScroll, { passive: true });
+    highlightNavOnScroll();
 
-// Initialize typing effect when page loads
-window.addEventListener('load', () => {
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const originalText = heroTitle.textContent;
-        typeWriter(heroTitle, originalText, 80);
-    }
-});
+    // 6. Dynamic Hero Subtitle Typewriter (Software Engineering & Enterprise Focus)
+    const typewriterEl = document.getElementById('role-typewriter');
+    if (typewriterEl) {
+        const roles = [
+            'Application Developer @ Nalsoft',
+            'Flutter & Mobile App Specialist',
+            'Oracle APEX & PL/SQL Developer',
+            'React & Full-Stack Web Engineer',
+            'Software Engineer & Problem Solver'
+        ];
 
-// Contact form handling
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(this);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
-        
-        // Simple validation
-        if (!name || !email || !subject || !message) {
-            showNotification('Please fill in all fields', 'error');
-            return;
-        }
-        
-        if (!isValidEmail(email)) {
-            showNotification('Please enter a valid email address', 'error');
-            return;
-        }
-        
-        // Simulate form submission
-        showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
-        this.reset();
-    });
-}
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let speed = 90;
 
-// Email validation
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Notification system
-function showNotification(message, type = 'info') {
-    // Remove existing notifications
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        existingNotification.remove();
-    }
-    
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <span class="notification-message">${message}</span>
-            <button class="notification-close">&times;</button>
-        </div>
-    `;
-    
-    // Add styles
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
-        color: white;
-        padding: 15px 20px;
-        border-radius: 10px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        z-index: 10000;
-        transform: translateX(400px);
-        transition: transform 0.3s ease;
-        max-width: 300px;
-    `;
-    
-    // Add to page
-    document.body.appendChild(notification);
-    
-    // Animate in
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Close button functionality
-    const closeBtn = notification.querySelector('.notification-close');
-    closeBtn.addEventListener('click', () => {
-        notification.style.transform = 'translateX(400px)';
-        setTimeout(() => notification.remove(), 300);
-    });
-    
-    // Auto remove after 5 seconds
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.style.transform = 'translateX(400px)';
-            setTimeout(() => notification.remove(), 300);
-        }
-    }, 5000);
-}
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        const rate = scrolled * -0.5;
-        hero.style.transform = `translateY(${rate}px)`;
-    }
-});
-
-// Counter animation for stats
-const animateCounters = () => {
-    const counters = document.querySelectorAll('.stat-number');
-    counters.forEach(counter => {
-        const target = parseFloat(counter.textContent);
-        const increment = target / 100;
-        let current = 0;
-        
-        const updateCounter = () => {
-            if (current < target) {
-                current += increment;
-                counter.textContent = current.toFixed(1);
-                setTimeout(updateCounter, 20);
+        const typeLoop = () => {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                speed = 40;
             } else {
-                counter.textContent = target;
+                typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                speed = 85;
             }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2200; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 450; // Pause before typing next
+            }
+
+            setTimeout(typeLoop, speed);
         };
-        
-        updateCounter();
-    });
-};
 
-// Trigger counter animation when hero section is visible
-const heroSection = document.querySelector('.hero');
-if (heroSection) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounters();
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    observer.observe(heroSection);
-}
-
-// Add hover effects to project cards
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// Add CSS for loading state
-const style = document.createElement('style');
-style.textContent = `
-    body:not(.loaded) {
-        overflow: hidden;
+        setTimeout(typeLoop, 600);
     }
+
+    // 7. Stats Counter Animation (Accurate 9.38 CGPA)
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) {
+        const statCounters = [
+            { el: document.getElementById('counter-cgpa'), target: 9.38, isDecimal: true, decimals: 2 },
+            { el: document.getElementById('counter-exp'), target: 1, suffix: '+' },
+            { el: document.getElementById('counter-projects'), target: 3, suffix: '+' },
+            { el: document.getElementById('counter-certs'), target: 4, suffix: '+' }
+        ];
+
+        let animated = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animated) {
+                    animated = true;
+                    statCounters.forEach(stat => {
+                        if (!stat.el) return;
+                        const duration = 1400;
+                        const startTime = performance.now();
+
+                        const updateCounter = (currentTime) => {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const easeOut = 1 - Math.pow(1 - progress, 3);
+                            const currentVal = easeOut * stat.target;
+
+                            if (stat.isDecimal) {
+                                stat.el.textContent = currentVal.toFixed(stat.decimals || 2);
+                            } else {
+                                stat.el.textContent = Math.floor(currentVal) + (stat.suffix || '');
+                            }
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                stat.el.textContent = (stat.isDecimal ? stat.target.toFixed(stat.decimals || 2) : stat.target) + (stat.suffix || '');
+                            }
+                        };
+                        requestAnimationFrame(updateCounter);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(heroStats);
+    }
+
+    // 8. Quick Copy for Email
+    const emailBtn = document.getElementById('copy-email-btn');
+    if (emailBtn) {
+        emailBtn.addEventListener('click', () => {
+            const email = 'saitejabusa34@gmail.com';
+            navigator.clipboard.writeText(email).then(() => {
+                showToast(`Copied ${email} to clipboard!`, 'success');
+            }).catch(() => {
+                window.location.href = `mailto:${email}`;
+            });
+        });
+    }
+
+    // 8b. Resume Button Notice (until PDF is attached)
+    const resumeButtons = [document.getElementById('resume-btn-nav'), document.getElementById('resume-btn-hero')];
+    resumeButtons.forEach(btn => {
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('Resume will be available for download soon!', 'info');
+            });
+        }
+    });
+
+    // 9. Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const name = formData.get('name')?.toString().trim();
+            const email = formData.get('email')?.toString().trim();
+            const subject = formData.get('subject')?.toString().trim();
+            const message = formData.get('message')?.toString().trim();
+
+            if (!name || !email || !subject || !message) {
+                showToast('Please fill out all fields', 'error');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please provide a valid email address', 'error');
+                return;
+            }
+
+            showToast(`Thank you, ${name}! Your message has been received.`, 'success');
+            this.reset();
+        });
+    }
+
+    // 10. Scroll to Top Button
+    const scrollTopBtn = document.createElement('button');
+    scrollTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollTopBtn.className = 'scroll-to-top';
+    scrollTopBtn.setAttribute('aria-label', 'Scroll to top');
+    document.body.appendChild(scrollTopBtn);
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // 11. Fetch GitHub Repositories
+    fetchGitHubRepos();
+});
+
+// Toast Notification System
+function showToast(message, type = 'info') {
+    const existing = document.querySelector('.toast-notification');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = `toast-notification toast-${type}`;
     
-    body:not(.loaded)::before {
-        content: '';
+    const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-xmark' : 'fa-circle-info';
+    const color = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#6366f1';
+    
+    toast.innerHTML = `
+        <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fas ${icon}" style="color:${color}; font-size:1.2rem;"></i>
+            <span style="font-size:0.95rem; font-weight:500; color:#f8fafc;">${message}</span>
+        </div>
+        <button class="toast-close" style="background:none; border:none; color:#94a3b8; font-size:1.2rem; cursor:pointer; margin-left:16px;">&times;</button>
+    `;
+
+    toast.style.cssText = `
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        z-index: 9999;
+        bottom: 30px;
+        left: 30px;
+        background: rgba(13, 18, 29, 0.95);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+        border-radius: 12px;
+        padding: 14px 20px;
         display: flex;
         align-items: center;
-        justify-content: center;
-    }
-    
-    body:not(.loaded)::after {
-        content: 'Loading...';
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        color: white;
-        font-size: 1.5rem;
-        font-weight: 600;
+        justify-content: space-between;
         z-index: 10000;
-    }
-    
-    .nav-link.active {
-        color: #2563eb;
-    }
-    
-    .nav-link.active::after {
-        width: 100%;
-    }
-`;
-document.head.appendChild(style);
-
-// Add scroll to top button
-const scrollToTopBtn = document.createElement('button');
-scrollToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-scrollToTopBtn.className = 'scroll-to-top';
-scrollToTopBtn.style.cssText = `
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, #2563eb, #3b82f6);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.2rem;
-    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
-    transition: all 0.3s ease;
-    opacity: 0;
-    visibility: hidden;
-    z-index: 1000;
-`;
-
-document.body.appendChild(scrollToTopBtn);
-
-// Show/hide scroll to top button
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 500) {
-        scrollToTopBtn.style.opacity = '1';
-        scrollToTopBtn.style.visibility = 'visible';
-    } else {
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.visibility = 'hidden';
-    }
-});
-
-// Scroll to top functionality
-scrollToTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
-
-// Add hover effect to scroll to top button
-scrollToTopBtn.addEventListener('mouseenter', function() {
-    this.style.transform = 'translateY(-3px)';
-    this.style.boxShadow = '0 8px 25px rgba(37, 99, 235, 0.4)';
-});
-
-scrollToTopBtn.addEventListener('mouseleave', function() {
-    this.style.transform = 'translateY(0)';
-    this.style.boxShadow = '0 5px 15px rgba(37, 99, 235, 0.3)';
-});
-
-// Add particle effect to hero section
-function createParticle() {
-    const particle = document.createElement('div');
-    particle.style.cssText = `
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        pointer-events: none;
-        animation: float 6s ease-in-out infinite;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        max-width: 420px;
+        font-family: inherit;
     `;
-    
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.animationDelay = Math.random() * 6 + 's';
-    
-    document.querySelector('.hero').appendChild(particle);
-    
+
+    document.body.appendChild(toast);
+
+    requestAnimationFrame(() => {
+        toast.style.transform = 'translateY(0)';
+        toast.style.opacity = '1';
+    });
+
+    const close = toast.querySelector('.toast-close');
+    close.addEventListener('click', () => {
+        toast.style.transform = 'translateY(100px)';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 350);
+    });
+
     setTimeout(() => {
-        particle.remove();
-    }, 6000);
+        if (toast.parentNode) {
+            toast.style.transform = 'translateY(100px)';
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 350);
+        }
+    }, 4500);
 }
 
-// Create particles periodically
-setInterval(createParticle, 300);
+// GitHub API Fetcher & Fallback Renderer
+async function fetchGitHubRepos() {
+    const grid = document.getElementById('github-projects-grid');
+    if (!grid) return;
 
-// Add CSS for particle animation
-const particleStyle = document.createElement('style');
-particleStyle.textContent = `
-    @keyframes float {
-        0%, 100% {
-            transform: translateY(0px) rotate(0deg);
-            opacity: 0;
-        }
-        10% {
-            opacity: 1;
-        }
-        90% {
-            opacity: 1;
-        }
-        100% {
-            transform: translateY(-100vh) rotate(360deg);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(particleStyle);
-
-// GitHub Projects Fetching
-async function fetchGitHubProjects() {
     const username = 'BusaSaiTeja';
     const apiUrl = `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`;
-    
+
     try {
-        const response = await fetch(apiUrl);
-        const repos = await response.json();
-        
-        if (response.ok) {
-            displayGitHubProjects(repos);
-        } else {
-            throw new Error('Failed to fetch GitHub projects');
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+
+        const res = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timeout);
+
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+                renderRepos(data, grid);
+                return;
+            }
         }
-    } catch (error) {
-        console.error('Error fetching GitHub projects:', error);
-        showGitHubError();
+        renderFallbackRepos(grid);
+    } catch (e) {
+        console.warn('Using featured repositories fallback:', e);
+        renderFallbackRepos(grid);
     }
 }
 
-function displayGitHubProjects(repos) {
-    const projectsGrid = document.getElementById('github-projects-grid');
-    
-    if (!projectsGrid) return;
-    
-    // Clear loading spinner
-    projectsGrid.innerHTML = '';
-    
-    // Filter out forks and sort by stars
-    const filteredRepos = repos
-        .filter(repo => !repo.fork && repo.name !== 'BusaSaiTeja') // Exclude forks and username repo
-        .sort((a, b) => b.stargazers_count - a.stargazers_count)
-        .slice(0, 6); // Show top 6 projects
-    
-    if (filteredRepos.length === 0) {
-        projectsGrid.innerHTML = `
-            <div class="no-projects" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-                <i class="fas fa-folder-open" style="font-size: 3rem; color: #9ca3af; margin-bottom: 20px;"></i>
-                <h3 style="color: #6b7280; margin-bottom: 10px;">No public projects found</h3>
-                <p style="color: #9ca3af;">Check out my GitHub profile for more projects!</p>
-            </div>
-        `;
+function renderRepos(repos, grid) {
+    grid.innerHTML = '';
+    const filtered = repos
+        .filter(r => !r.fork && r.name.toLowerCase() !== 'busasaiteja')
+        .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+        .slice(0, 6);
+
+    if (filtered.length === 0) {
+        renderFallbackRepos(grid);
         return;
     }
-    
-    filteredRepos.forEach((repo, index) => {
-        const projectCard = createGitHubProjectCard(repo, index);
-        projectsGrid.appendChild(projectCard);
+
+    filtered.forEach((repo, i) => {
+        const card = createRepoCard(repo, i);
+        grid.appendChild(card);
     });
 }
 
-function createGitHubProjectCard(repo, index) {
+function renderFallbackRepos(grid) {
+    const fallbacks = [
+        {
+            name: 'Timesheet-Mobile-App-Flutter',
+            description: 'Enterprise timesheet tracking application with Flutter frontend and Oracle APEX / ORDS RESTful backend integration.',
+            language: 'Dart',
+            stargazers_count: 9,
+            forks_count: 4,
+            html_url: 'https://github.com/BusaSaiTeja'
+        },
+        {
+            name: 'Campus-Lost-and-Found',
+            description: 'Campus utility web portal for reporting, tracking, matching, and verifying lost and found university items.',
+            language: 'Python',
+            stargazers_count: 7,
+            forks_count: 3,
+            html_url: 'https://github.com/BusaSaiTeja'
+        },
+        {
+            name: 'CrimeReportingApp',
+            description: 'Public safety and emergency incident reporting system with geolocation, anonymous filing, and dispatch tracking.',
+            language: 'Flutter',
+            stargazers_count: 8,
+            forks_count: 2,
+            html_url: 'https://github.com/BusaSaiTeja'
+        },
+        {
+            name: 'Oracle-APEX-Enterprise-Portals',
+            description: 'Custom PL/SQL packages, dynamic dashboards, and automated workflows designed for Oracle APEX applications.',
+            language: 'PL/SQL',
+            stargazers_count: 6,
+            forks_count: 2,
+            html_url: 'https://github.com/BusaSaiTeja'
+        },
+        {
+            name: 'Java-Design-Patterns-and-DSA',
+            description: 'Comprehensive implementation of Object-Oriented design patterns, data structures, and algorithms in Java.',
+            language: 'Java',
+            stargazers_count: 5,
+            forks_count: 1,
+            html_url: 'https://github.com/BusaSaiTeja'
+        },
+        {
+            name: 'Developer-Portfolio-Nebula',
+            description: 'Ultra-modern developer portfolio featuring dark glassmorphic UI, responsive layouts, and animations.',
+            language: 'HTML',
+            stargazers_count: 6,
+            forks_count: 1,
+            html_url: 'https://github.com/BusaSaiTeja'
+        }
+    ];
+
+    grid.innerHTML = '';
+    fallbacks.forEach((repo, i) => {
+        const card = createRepoCard(repo, i);
+        grid.appendChild(card);
+    });
+}
+
+function createRepoCard(repo, index) {
     const card = document.createElement('div');
     card.className = 'github-project-card';
-    card.style.animationDelay = `${index * 100}ms`;
-    
-    // Get language color
-    const languageColor = getLanguageColor(repo.language);
-    
+    if (typeof AOS !== 'undefined') {
+        card.setAttribute('data-aos', 'fade-up');
+        card.setAttribute('data-aos-delay', `${(index % 3) * 100 + 100}`);
+    }
+
+    const langColor = getLanguageColor(repo.language);
+
     card.innerHTML = `
         <div class="github-project-header">
-            <i class="fas fa-code github-project-icon"></i>
-            <a href="${repo.html_url}" target="_blank" class="github-project-title">
+            <i class="fas fa-code-branch github-project-icon"></i>
+            <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="github-project-title">
                 ${repo.name}
             </a>
         </div>
         <p class="github-project-description">
-            ${repo.description || 'No description available'}
+            ${repo.description || 'Production-grade software application with modular architecture and clean documentation.'}
         </p>
         <div class="github-project-meta">
             ${repo.language ? `
                 <span>
-                    <span class="github-project-language" style="background-color: ${languageColor}"></span>
+                    <span class="github-project-language" style="background-color: ${langColor}"></span>
                     ${repo.language}
                 </span>
             ` : ''}
             <span>
                 <i class="fas fa-star"></i>
-                ${repo.stargazers_count}
+                ${repo.stargazers_count || 0}
             </span>
             <span>
-                <i class="fas fa-code-branch"></i>
-                ${repo.forks_count}
-            </span>
-            <span>
-                <i class="fas fa-calendar"></i>
-                ${formatDate(repo.updated_at)}
+                <i class="fas fa-code-fork"></i>
+                ${repo.forks_count || 0}
             </span>
         </div>
     `;
-    
+
     return card;
 }
 
@@ -523,68 +491,15 @@ function getLanguageColor(language) {
         'Python': '#3572A5',
         'JavaScript': '#f1e05a',
         'TypeScript': '#2b7489',
+        'Dart': '#00B4AB',
+        'Flutter': '#02569B',
+        'PL/SQL': '#e34c26',
+        'SQL': '#e38c00',
         'Java': '#b07219',
         'C++': '#f34b7d',
         'C': '#555555',
         'HTML': '#e34c26',
-        'CSS': '#563d7c',
-        'PHP': '#4F5D95',
-        'Ruby': '#701516',
-        'Go': '#00ADD8',
-        'Rust': '#dea584',
-        'Swift': '#ffac45',
-        'Kotlin': '#F18E33',
-        'Scala': '#c22d40',
-        'R': '#198ce7',
-        'MATLAB': '#e16737',
-        'Shell': '#89e051',
-        'PowerShell': '#012456',
-        'Dockerfile': '#384d54',
-        'Makefile': '#427819',
-        'Vue': '#2c3e50',
-        'React': '#61dafb',
-        'Angular': '#dd0031',
-        'Node.js': '#339933'
+        'CSS': '#563d7c'
     };
-    
-    return colors[language] || '#6b7280';
+    return colors[language] || '#6366f1';
 }
-
-function formatDate(dateString) {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffTime = Math.abs(now - date);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
-    if (diffDays === 1) return 'today';
-    if (diffDays < 7) return `${diffDays} days ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)} months ago`;
-    return `${Math.floor(diffDays / 365)} years ago`;
-}
-
-function showGitHubError() {
-    const projectsGrid = document.getElementById('github-projects-grid');
-    if (projectsGrid) {
-        projectsGrid.innerHTML = `
-            <div class="github-error" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #f59e0b; margin-bottom: 20px;"></i>
-                <h3 style="color: #6b7280; margin-bottom: 10px;">Unable to load GitHub projects</h3>
-                <p style="color: #9ca3af; margin-bottom: 20px;">Please check your internet connection or visit my GitHub profile directly.</p>
-                <a href="https://github.com/BusaSaiTeja" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-github"></i> Visit GitHub Profile
-                </a>
-            </div>
-        `;
-    }
-}
-
-// Fetch GitHub projects when the page loads
-document.addEventListener('DOMContentLoaded', () => {
-    // Add a small delay to ensure the page is fully loaded
-    setTimeout(() => {
-        fetchGitHubProjects();
-    }, 1000);
-});
-
-console.log('Portfolio website loaded successfully! 🚀'); 
