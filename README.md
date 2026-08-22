@@ -1,195 +1,156 @@
-# Saiteja Busa - Portfolio Website
+# Saiteja Busa — Developer Portfolio
 
-A modern, responsive, and visually appealing portfolio website showcasing my skills, projects, and achievements as a Computer Science Engineer.
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4.10-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
+[![CSS3](https://img.shields.io/badge/CSS3-Nebula_Luxe-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 
-## 🚀 Features
-
-- **Modern Design**: Clean, professional design with gradient backgrounds and smooth animations
-- **Responsive Layout**: Fully responsive design that works on all devices
-- **Interactive Elements**: Smooth scrolling, hover effects, and animated components
-- **Professional Sections**: Hero, About, Skills, Projects, Certifications, Achievements, and Contact
-- **Contact Form**: Functional contact form with validation and notifications
-- **Loading Animation**: Elegant loading screen with particle effects
-- **Scroll to Top**: Convenient scroll-to-top button
-- **Mobile Navigation**: Hamburger menu for mobile devices
-
-## 🎨 Design Highlights
-
-- **Color Scheme**: Modern blue and purple gradients with accent colors
-- **Typography**: Clean Inter font family for excellent readability
-- **Animations**: Smooth scroll animations using AOS library
-- **Icons**: Font Awesome icons throughout the interface
-- **Cards**: Beautiful card designs with hover effects
-- **Progress Bars**: Animated skill progress bars
-
-## 📁 File Structure
-
-```
-Portfolio/
-├── index.html          # Main HTML file
-├── styles.css          # CSS styles and animations
-├── script.js           # JavaScript functionality
-└── README.md           # This file
-```
-
-## 🛠️ Technologies Used
-
-- **HTML5**: Semantic markup
-- **CSS3**: Modern styling with Flexbox and Grid
-- **JavaScript**: Interactive functionality
-- **Font Awesome**: Icons
-- **Google Fonts**: Inter font family
-- **AOS Library**: Scroll animations
-
-## 🚀 Getting Started
-
-1. **Clone or Download**: Download all files to your local machine
-2. **Open in Browser**: Simply open `index.html` in your web browser
-3. **Customize**: Edit the content in `index.html` to personalize your portfolio
-4. **Deploy**: Upload to any web hosting service (GitHub Pages, Netlify, Vercel, etc.)
-
-## 📝 Customization Guide
-
-### Personal Information
-Edit the following sections in `index.html`:
-
-- **Hero Section**: Update name, title, and description
-- **Contact Information**: Update phone, email, LinkedIn, and GitHub links
-- **Education**: Modify education details and grades
-- **Skills**: Adjust skill levels and add/remove skills
-- **Projects**: Update project descriptions, technologies, and features
-- **Certifications**: Modify certification details and scores
-- **Achievements**: Update achievement descriptions
-
-### Styling
-Modify `styles.css` to customize:
-
-- **Colors**: Change the color scheme by updating CSS variables
-- **Fonts**: Replace Inter font with your preferred font family
-- **Layout**: Adjust spacing, padding, and grid layouts
-- **Animations**: Modify animation durations and effects
-
-### Functionality
-Edit `script.js` to customize:
-
-- **Animations**: Adjust animation speeds and effects
-- **Form Handling**: Modify contact form behavior
-- **Scroll Effects**: Customize parallax and scroll animations
-
-## 🎯 Key Sections
-
-### 1. Hero Section
-- Eye-catching gradient background
-- Animated typing effect for the title
-- Call-to-action buttons
-- Quick stats display
-- Social media links
-
-### 2. About Section
-- Personal introduction
-- Educational background with timeline
-- Professional summary
-
-### 3. Skills Section
-- Categorized skills with progress bars
-- Animated skill level indicators
-- Clean card-based layout
-
-### 4. Projects Section
-- Featured projects with descriptions
-- Technology tags
-- Key features lists
-- Hover effects and animations
-
-### 5. Certifications Section
-- Certification cards with scores
-- Issuing organizations
-- Brief descriptions
-
-### 6. Achievements Section
-- Achievement highlights
-- Competition results
-- Recognition details
-
-### 7. Contact Section
-- Contact information with icons
-- Functional contact form
-- Form validation and notifications
-
-## 📱 Responsive Design
-
-The portfolio is fully responsive and includes:
-
-- **Mobile Navigation**: Hamburger menu for small screens
-- **Flexible Grid**: CSS Grid and Flexbox for adaptive layouts
-- **Touch-Friendly**: Optimized for touch devices
-- **Readable Text**: Appropriate font sizes for all screen sizes
-
-## 🌟 Special Features
-
-### Animations
-- **Scroll Animations**: Elements animate as they come into view
-- **Hover Effects**: Interactive elements respond to user interaction
-- **Loading Screen**: Elegant loading animation with particles
-- **Typing Effect**: Hero title types out character by character
-
-### Interactive Elements
-- **Smooth Scrolling**: Navigation links scroll smoothly to sections
-- **Active Navigation**: Current section is highlighted in navigation
-- **Form Validation**: Contact form validates input and shows notifications
-- **Scroll to Top**: Button appears when scrolling down
-
-### Visual Effects
-- **Gradient Backgrounds**: Beautiful gradient combinations
-- **Glass Morphism**: Translucent elements with backdrop blur
-- **Shadow Effects**: Subtle shadows for depth
-- **Particle Animation**: Floating particles in hero section
-
-## 🔧 Browser Support
-
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Mobile browsers
-
-## 📈 Performance
-
-- **Optimized Images**: No heavy images, using CSS and icons
-- **Minimal Dependencies**: Only essential external libraries
-- **Fast Loading**: Optimized CSS and JavaScript
-- **Smooth Animations**: Hardware-accelerated animations
-
-## 🚀 Deployment Options
-
-### GitHub Pages
-1. Create a new repository
-2. Upload all files
-3. Enable GitHub Pages in repository settings
-4. Your portfolio will be available at `https://username.github.io/repository-name`
-
-### Netlify
-1. Drag and drop the folder to Netlify
-2. Your site will be deployed instantly
-3. Get a custom domain if desired
-
-### Vercel
-1. Connect your GitHub repository
-2. Vercel will automatically deploy
-3. Get automatic deployments on updates
-
-## 📞 Support
-
-If you need help customizing or deploying your portfolio:
-
-1. Check the code comments for guidance
-2. Modify the content in `index.html`
-3. Adjust styles in `styles.css`
-4. Customize functionality in `script.js`
-
-## 📄 License
-
-This portfolio template is free to use and modify for personal and commercial projects.
+A modern, high-performance developer portfolio engineered with **React** and **Vite** following **Clean Architecture** principles. Features a dark glassmorphic design system ("Nebula Luxe"), custom interactive hooks, live GitHub API stream, and recruiter-focused engineering case studies.
 
 ---
 
+## 👨‍💻 About Saiteja Busa
+
+- **Current Role**: Application Developer at **Nalsoft** (Hyderabad, India)
+- **Primary Tech Stack**: **Flutter**, **Dart**, **Oracle APEX**, **React.js**, **PL/SQL**, **Oracle Database**, **Python (Flask)**, **MySQL**
+- **Education**: B.E. in Computer Science and Engineering at **Vasavi College of Engineering** (CGPA: **9.38 / 10.00**, Distinction Rank)
+- **Honors**: 2x Hackathon Finalist, NPTEL Elite Python (86%) & C (80%) Certified
+
+---
+
+## 🏛️ Clean Architecture & Project Structure
+
+The codebase is organized into a modular, component-driven hierarchy with a single source of truth for portfolio data:
+
+```
+Portfolio/
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Navbar.jsx          # Floating glassmorphic navbar with active scroll spy
+│   │   │   ├── Footer.jsx          # Minimalist footer with copyright & social links
+│   │   │   └── ScrollToTop.jsx     # Floating back-to-top button
+│   │   ├── sections/
+│   │   │   ├── Hero.jsx            # Hero section with typewriter, stats counter & visual card
+│   │   │   ├── Experience.jsx      # Nalsoft enterprise experience timeline (STAR method)
+│   │   │   ├── Projects.jsx        # 3 featured projects (Timesheets, Lost & Found, Crime App)
+│   │   │   ├── Skills.jsx          # 6-Domain Technical Skills Matrix
+│   │   │   ├── About.jsx           # Concise bio & Vasavi College education timeline
+│   │   │   ├── GitHubRepos.jsx     # Live GitHub repository stream with fallback cache
+│   │   │   ├── Certifications.jsx  # Verified NPTEL/Infosys credentials & Hackathon honors
+│   │   │   └── Contact.jsx         # Direct email (click-to-copy), location & contact form
+│   │   └── ui/
+│   │       ├── ProjectCard.jsx     # Reusable project card with tags and action links
+│   │       ├── SkillDomainCard.jsx # Domain skill card with pills and footer badge
+│   │       ├── EducationCard.jsx   # Timeline card with coursework pills
+│   │       ├── CertCard.jsx        # Certification and Achievement card components
+│   │       └── StatCounter.jsx     # Viewport-eased animated counter component
+│   ├── context/
+│   │   └── ToastContext.jsx        # Global toast notification context provider
+│   ├── data/
+│   │   └── portfolioData.js        # Single source of truth for all content & configuration
+│   ├── hooks/
+│   │   ├── useTypewriter.js        # Custom hook for role rotation typewriter
+│   │   ├── useScrollSpy.js         # Custom hook for active nav link highlighting
+│   │   ├── useCountUp.js           # Custom hook for eased stat counter animation
+│   │   └── useGitHubRepos.js       # Custom hook for fetching GitHub API with fallback
+│   ├── styles/
+│   │   └── index.css               # Cleaned CSS design system with CSS custom properties
+│   ├── App.jsx                     # Root application component orchestrating layout & sections
+│   └── main.jsx                    # Vite React root mount
+├── index.html                      # HTML entry with Google Fonts & Font Awesome
+├── package.json                    # Dependencies & scripts
+├── vite.config.js                  # Vite build configuration
+└── .gitignore                      # Standard git ignore configuration
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Domain | Technologies |
+|---|---|
+| **Frontend & Framework** | React 18, Vite 5, JavaScript (ES6+), Semantic HTML5 |
+| **Styling & Aesthetics** | Vanilla CSS3, "Nebula Luxe" Dark Glassmorphism, CSS Custom Properties, Flexbox & CSS Grid |
+| **Typography & Icons** | Google Fonts (*Outfit*, *Plus Jakarta Sans*, *Fira Code*), Font Awesome 6 |
+| **Mobile & Enterprise** | Flutter, Dart, Oracle APEX, PL/SQL, Oracle Database, ORDS REST APIs |
+| **Backend & Cloud** | Python, Flask, Firebase Firestore, MySQL, RESTful API Design |
+| **Animations** | Custom CSS keyframes, AOS (Animate On Scroll), requestAnimationFrame easing |
+
+---
+
+## 🌟 Key Features
+
+- **"Nebula Luxe" Aesthetic**: Deep obsidian backgrounds (`#07090e`) with electric indigo (`#6366f1`) and cyan (`#06b6d4`) radial ambient glow.
+- **Single Source of Truth (`portfolioData.js`)**: All resume content, skills, projects, and credentials are configured in one central file.
+- **Custom React Hooks**:
+  - `useTypewriter`: Smooth dynamic role rotation.
+  - `useCountUp`: IntersectionObserver-based counter animation easing to 9.38 CGPA.
+  - `useScrollSpy`: Real-time navigation highlighting as the user scrolls.
+  - `useGitHubRepos`: Asynchronous repository fetcher with automatic fallback cache.
+- **Global Toast Notification Context**: Floating interactive toasts on email copy, resume notice, and form submission.
+- **6-Domain Skills Matrix**: Replaces arbitrary percentage bars with realistic engineering domain groupings.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have **Node.js** (v18 or higher) installed:
+
+```bash
+node -v
+npm -v
+```
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/BusaSaiTeja/Portfolio.git
+   cd Portfolio
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📦 Building for Production
+
+To create an optimized production bundle:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+---
+
+## 📬 Contact & Connect
+
+- **Name**: Saiteja Busa
+- **Email**: [saitejabusa34@gmail.com](mailto:saitejabusa34@gmail.com)
+- **LinkedIn**: [linkedin.com/in/busa-saiteja](https://linkedin.com/in/busa-saiteja)
+- **GitHub**: [github.com/BusaSaiTeja](https://github.com/BusaSaiTeja)
+- **Location**: Hyderabad, Telangana, India
+
+---
+
+&copy; 2026 **Saiteja Busa**. Engineered with Clean Architecture & Passion.
