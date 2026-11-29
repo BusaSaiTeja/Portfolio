@@ -1,27 +1,45 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 
 const ToastContext = createContext(null);
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
-
-  const showToast = useCallback((message, type = 'info', duration = 4000) => {
-    const id = Date.now() + Math.random();
-    setToasts((prev) => [...prev, { id, message, type }]);
-
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, duration);
-  }, []);
+  const timersRef = useRef(new Map());
 
   const removeToast = useCallback((id) => {
+    const timer = timersRef.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
     setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const showToast = useCallback(
+    (message, type = 'info', duration = 3800) => {
+      const id = Date.now() + Math.random();
+      setToasts((prev) => [...prev.slice(-2), { id, message, type }]);
+
+      const timer = setTimeout(() => {
+        removeToast(id);
+      }, duration);
+      timersRef.current.set(id, timer);
+    },
+    [removeToast]
+  );
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
+    };
   }, []);
 
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="toast-container">
+      <div className="toast-container" role="status" aria-live="polite" aria-atomic="true">
         {toasts.map((t) => (
           <div key={t.id} className={`toast-notification toast-${t.type}`}>
             <div className="toast-content">
@@ -30,27 +48,20 @@ export function ToastProvider({ children }) {
                   t.type === 'success'
                     ? 'fa-circle-check'
                     : t.type === 'error'
-                    ? 'fa-circle-xmark'
+                    ? 'fa-circle-exclamation'
                     : 'fa-circle-info'
-                }`}
-                style={{
-                  color:
-                    t.type === 'success'
-                      ? '#10b981'
-                      : t.type === 'error'
-                      ? '#ef4444'
-                      : '#6366f1',
-                  fontSize: '1.2rem'
-                }}
+                } toast-icon`}
+                aria-hidden="true"
               ></i>
               <span className="toast-message">{t.message}</span>
             </div>
             <button
+              type="button"
               className="toast-close"
               onClick={() => removeToast(t.id)}
               aria-label="Close notification"
             >
-              &times;
+              <i className="fas fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
         ))}

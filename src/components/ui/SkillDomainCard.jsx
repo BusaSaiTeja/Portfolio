@@ -1,36 +1,35 @@
 import React from 'react';
 
-export function SkillDomainCard({ domain, index }) {
+export function SkillDomainCard({ domain }) {
   return (
-    <div className="skill-domain-card" data-aos="fade-up" data-aos-delay={(index + 1) * 100}>
-      <div>
-        <div className="skill-domain-header">
-          <div className="skill-domain-icon">
-            <i className={domain.icon}></i>
-          </div>
-          <div>
-            <h3>{domain.domain}</h3>
-            <span>{domain.subtitle}</span>
-          </div>
+    <article className="skill-domain-card animate-enter">
+      <div className="skill-domain-header">
+        <div className="skill-domain-icon" aria-hidden="true">
+          <i className={domain.icon}></i>
         </div>
-        <div className="skill-tags-wrapper">
-          {domain.skills.map((skill, i) => (
-            <span
-              key={i}
-              className={`skill-tag-pill ${
-                skill.prominent ? 'prominent' : skill.prominentApex ? 'prominent-apex' : ''
-              }`}
-            >
-              {skill.icon && <i className={skill.icon}></i>}
-              {skill.name}
-            </span>
-          ))}
+        <div>
+          <h3>{domain.domain}</h3>
+          <span>{domain.subtitle}</span>
         </div>
       </div>
-      <div className="skill-domain-footer">
-        <i className="fas fa-circle-check" style={{ color: 'var(--emerald)' }}></i>
-        <span>{domain.footerText}</span>
+
+      <div className="skill-tags-wrapper">
+        {domain.skills.map((skill) => (
+          <span
+            key={skill.name}
+            className={`skill-tag-pill ${
+              skill.tier === 'cyan'
+                ? 'tier-cyan'
+                : skill.tier === 'amber'
+                ? 'tier-amber'
+                : ''
+            }`}
+          >
+            {skill.icon && <i className={skill.icon} aria-hidden="true"></i>}
+            {skill.name}
+          </span>
+        ))}
       </div>
-    </div>
+    </article>
   );
 }

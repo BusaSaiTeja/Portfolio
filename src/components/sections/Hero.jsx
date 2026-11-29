@@ -1,88 +1,96 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { personalInfo } from '../../data/portfolioData';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { StatCounter } from '../ui/StatCounter';
-import { useToast } from '../../context/ToastContext';
 
-export function Hero() {
+function useLocalISTTime(timezone) {
+  const [timeStr, setTimeStr] = useState('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: timezone,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date());
+        setTimeStr(formatted);
+      } catch {
+        setTimeStr('IST');
+      }
+    };
+
+    updateClock();
+    const interval = setInterval(updateClock, 30000);
+    return () => clearInterval(interval);
+  }, [timezone]);
+
+  return timeStr;
+}
+
+export function Hero({ onNavigate, onOpenResume, onCopyEmail, onOpenCommandPalette }) {
   const typewriterText = useTypewriter(personalInfo.typewriterRoles);
-  const { showToast } = useToast();
-
-  const handleResumeClick = (e) => {
-    e.preventDefault();
-    showToast('Resume will be available for download soon!', 'info');
-  };
-
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    const target = document.getElementById(id);
-    if (target) {
-      const navOffset = 65;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
+  const [specTab, setSpecTab] = useState('overview');
+  const localTime = useLocalISTTime(personalInfo.timezone);
 
   return (
     <section id="home" className="hero">
       <div className="container">
         <div className="hero-grid">
-          {/* Left: Hero Content */}
+          {/* Left: Editorial Hero Content */}
           <div className="hero-content" data-aos="fade-up">
             <div className="status-badge">
-              <span className="status-dot"></span>
-              Available for Software Engineering Opportunities
+              <span className="status-dot" aria-hidden="true"></span>
+              <span>{personalInfo.availability}</span>
             </div>
 
             <p className="hero-greeting">{personalInfo.roleGreeting}</p>
             <h1 className="hero-name">
-              Hi, I'm <span className="gradient-text">{personalInfo.name}</span>
+              {personalInfo.name}
             </h1>
 
             <div className="hero-role-wrapper">
-              <span className="hero-role-prefix">Specialized in</span>
-              <span className="hero-role-text">{typewriterText}</span>
+              <span className="hero-role-prefix">Currently</span>
+              <span className="hero-role-text">{typewriterText || '\u00A0'}</span>
             </div>
 
-            <p className="hero-description">
-              Application Developer at <span className="hero-company-highlight">{personalInfo.company}</span> with hands-on experience delivering production-ready enterprise applications and cross-platform mobile solutions using <strong className="cyan-text">Flutter</strong>, <strong className="amber-text">Oracle APEX</strong>, <strong>React</strong>, and <strong>PL/SQL</strong>. Strong computer science foundation with a <strong>9.38 CGPA</strong> at Vasavi College of Engineering.
-            </p>
+            <p className="hero-description">{personalInfo.heroSummary}</p>
 
             <div className="hero-actions">
               <a
                 href="#projects"
-                onClick={(e) => scrollToSection(e, 'projects')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('projects');
+                }}
                 className="btn btn-primary"
               >
-                <span>View Featured Projects</span>
-                <i className="fas fa-arrow-right"></i>
+                <span>Explore Featured Work</span>
+                <i className="fas fa-arrow-right" aria-hidden="true"></i>
               </a>
               <button
-                onClick={handleResumeClick}
+                type="button"
+                onClick={onOpenResume}
                 className="btn btn-secondary"
               >
-                <i className="fas fa-file-lines"></i>
-                <span>Resume</span>
+                <i className="fas fa-file-lines" aria-hidden="true"></i>
+                <span>View Resume</span>
               </button>
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="btn btn-secondary"
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                className="btn btn-ghost"
               >
-                <i className="fas fa-paper-plane"></i>
-                <span>Contact Me</span>
-              </a>
+                <i className="fas fa-copy" aria-hidden="true"></i>
+                <span>Copy Email</span>
+              </button>
             </div>
 
-            {/* Recruiter Metrics */}
             <div className="hero-stats">
-              {personalInfo.heroStats.map((stat, i) => (
+              {personalInfo.heroStats.map((stat) => (
                 <StatCounter
-                  key={i}
+                  key={stat.label}
                   label={stat.label}
                   value={stat.value}
                   suffix={stat.suffix}
@@ -93,80 +101,165 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: Visual Profile Card with Floating Orbits */}
-          <div className="hero-visual" data-aos="fade-left" data-aos-delay="200">
-            <div className="floating-orbit-badge badge-top-left">
-              <i className="fas fa-mobile-screen-button"></i>
-              <span>Flutter Mobile</span>
-            </div>
-
-            <div className="floating-orbit-badge badge-bottom-right">
-              <i className="fas fa-database"></i>
-              <span>Oracle APEX / PL-SQL</span>
-            </div>
-
-            <div className="hero-card-main">
-              <div className="hero-avatar-wrapper">
-                <div className="hero-avatar-glow"></div>
-                <div className="hero-avatar-icon">
-                  <i className="fas fa-laptop-code"></i>
+          {/* Right: Interactive Engineering Spec Card */}
+          <div className="hero-visual" data-aos="fade-up" data-aos-delay="120">
+            <div className="spec-card">
+              <div className="spec-card-bar">
+                <div className="spec-window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span className="spec-filename">engineer.config.ts</span>
+                <div className="spec-tabs" role="tablist" aria-label="Profile view mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={specTab === 'overview'}
+                    className={`spec-tab-btn ${specTab === 'overview' ? 'active' : ''}`}
+                    onClick={() => setSpecTab('overview')}
+                  >
+                    Overview
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={specTab === 'code'}
+                    className={`spec-tab-btn ${specTab === 'code' ? 'active' : ''}`}
+                    onClick={() => setSpecTab('code')}
+                  >
+                    JSON
+                  </button>
                 </div>
               </div>
 
-              <h3 className="hero-card-title">{personalInfo.name}</h3>
-              <p className="hero-card-subtitle">{personalInfo.title}</p>
+              {specTab === 'overview' ? (
+                <div className="spec-body">
+                  <div className="spec-identity">
+                    <div className="spec-monogram" aria-hidden="true">
+                      {personalInfo.initials}
+                    </div>
+                    <div>
+                      <h2 className="spec-name">{personalInfo.name}</h2>
+                      <p className="spec-role">{personalInfo.title}</p>
+                    </div>
+                  </div>
 
-              <div className="hero-tags-cloud">
-                <span className="tech-pill highlight-flutter">
-                  <i className="fas fa-mobile-alt"></i> Flutter
-                </span>
-                <span className="tech-pill highlight-apex">
-                  <i className="fas fa-database"></i> Oracle APEX
-                </span>
-                <span className="tech-pill">
-                  <i className="fab fa-react"></i> React
-                </span>
-                <span className="tech-pill">
-                  <i className="fas fa-server"></i> PL/SQL
-                </span>
-                <span className="tech-pill">
-                  <i className="fab fa-python"></i> Python
-                </span>
-                <span className="tech-pill">
-                  <i className="fab fa-java"></i> Java
-                </span>
-                <span className="tech-pill">
-                  <i className="fas fa-network-wired"></i> REST APIs
-                </span>
-              </div>
+                  <div className="spec-telemetry-grid">
+                    <div className="spec-kv">
+                      <span className="spec-k">Location</span>
+                      <span className="spec-v">Hyderabad, IN</span>
+                    </div>
+                    <div className="spec-kv">
+                      <span className="spec-k">Local Time</span>
+                      <span className="spec-v tabular-nums">{localTime} IST</span>
+                    </div>
+                    <div className="spec-kv">
+                      <span className="spec-k">Education</span>
+                      <span className="spec-v tabular-nums">9.38 CGPA · CSE</span>
+                    </div>
+                    <div className="spec-kv">
+                      <span className="spec-k">Status</span>
+                      <span className="spec-v spec-v-live">Active Engineer</span>
+                    </div>
+                  </div>
 
-              <div className="hero-card-socials">
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn"
-                  title="LinkedIn Profile"
-                >
-                  <i className="fab fa-linkedin-in"></i>
-                </a>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon-btn"
-                  title="GitHub Profile"
-                >
-                  <i className="fab fa-github"></i>
-                </a>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="social-icon-btn"
-                  title="Send Email"
-                >
-                  <i className="fas fa-envelope"></i>
-                </a>
-              </div>
+                  <div className="spec-stack-section">
+                    <span className="spec-section-label">Production Stack</span>
+                    <div className="spec-pills">
+                      <span className="tech-pill highlight-cyan">
+                        <i className="fas fa-mobile-alt" aria-hidden="true"></i> Flutter
+                      </span>
+                      <span className="tech-pill highlight-amber">
+                        <i className="fas fa-database" aria-hidden="true"></i> Oracle APEX
+                      </span>
+                      <span className="tech-pill">
+                        <i className="fab fa-react" aria-hidden="true"></i> React
+                      </span>
+                      <span className="tech-pill">
+                        <i className="fas fa-server" aria-hidden="true"></i> PL/SQL
+                      </span>
+                      <span className="tech-pill">
+                        <i className="fab fa-python" aria-hidden="true"></i> Python
+                      </span>
+                      <span className="tech-pill">
+                        <i className="fas fa-network-wired" aria-hidden="true"></i> ORDS APIs
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="spec-footer">
+                    <div className="spec-socials">
+                      <a
+                        href={personalInfo.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-icon-btn"
+                        aria-label="GitHub Profile"
+                        title="GitHub"
+                      >
+                        <i className="fab fa-github" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        href={personalInfo.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-icon-btn"
+                        aria-label="LinkedIn Profile"
+                        title="LinkedIn"
+                      >
+                        <i className="fab fa-linkedin-in" aria-hidden="true"></i>
+                      </a>
+                      <a
+                        href={`mailto:${personalInfo.email}`}
+                        className="social-icon-btn"
+                        aria-label="Send Email"
+                        title="Email"
+                      >
+                        <i className="fas fa-envelope" aria-hidden="true"></i>
+                      </a>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="spec-cmd-hint"
+                      onClick={onOpenCommandPalette}
+                    >
+                      <span>Navigate</span>
+                      <kbd className="kbd-chip">⌘K</kbd>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="spec-code-body">
+                  <pre className="spec-code-pre">
+                    <code>{`{
+  "engineer": "${personalInfo.name}",
+  "role": "${personalInfo.title}",
+  "location": "Hyderabad, India (IST)",
+  "cgpa": 9.38,
+  "focus": [
+    "Cross-Platform Mobile (Flutter)",
+    "Enterprise Portals (Oracle APEX)",
+    "Full-Stack Web (React / Flask)"
+  ],
+  "databases": ["Oracle DB", "PL/SQL", "MySQL", "Firestore"],
+  "openToOpportunities": true
+}`}</code>
+                  </pre>
+                  <div className="spec-footer">
+                    <span className="spec-json-note">Read-only · Live portfolio config</span>
+                    <button
+                      type="button"
+                      className="spec-cmd-hint"
+                      onClick={onOpenCommandPalette}
+                    >
+                      <span>Quick Jump</span>
+                      <kbd className="kbd-chip">⌘K</kbd>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

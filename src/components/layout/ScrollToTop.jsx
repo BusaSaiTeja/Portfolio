@@ -5,7 +5,7 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > 400);
+      setVisible(window.scrollY > 420);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -21,11 +21,13 @@ export function ScrollToTop() {
 
   return (
     <button
+      type="button"
       className={`scroll-to-top ${visible ? 'visible' : ''}`}
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label="Scroll back to top"
+      title="Back to top"
     >
-      <i className="fas fa-arrow-up"></i>
+      <i className="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
   );
 }

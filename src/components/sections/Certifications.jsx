@@ -7,23 +7,22 @@ export function Certifications() {
     <section id="certifications" className="certifications-achievements">
       <div className="container">
         <div className="section-header" data-aos="fade-up">
-          <h2 className="section-title">
-            Certifications & <span className="amber-text">Achievements</span>
-          </h2>
+          <div className="section-heading-group">
+            <span className="section-eyebrow">06 / Credentials</span>
+            <h2 className="section-title">Certifications &amp; Honors</h2>
+          </div>
           <p className="section-subtitle">
-            Verified credentials from premier engineering institutes and hackathon accolades.
+            Verified credentials from IIT NPTEL &amp; Infosys Springboard alongside competitive hackathon finishes.
           </p>
         </div>
 
         <div className="cert-achieve-grid">
-          {/* Left: Certifications List */}
           <div className="cert-list">
             {certificationsData.map((cert, index) => (
-              <CertCard key={cert.title} cert={cert} index={index} />
+              <CertCard key={`${cert.title}-${cert.issuer}`} cert={cert} index={index} />
             ))}
           </div>
 
-          {/* Right: Hackathon Honors */}
           <div className="achievements-list">
             {achievementsData.map((achievement, index) => (
               <AchievementCard

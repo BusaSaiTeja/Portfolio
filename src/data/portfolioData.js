@@ -1,36 +1,46 @@
 export const personalInfo = {
   name: "Saiteja Busa",
+  initials: "SB",
   handle: "saitejabusa",
-  roleGreeting: "SOFTWARE ENGINEER • APPLICATION DEVELOPER",
+  roleGreeting: "APPLICATION DEVELOPER · SOFTWARE ENGINEER",
   title: "Application Developer @ Nalsoft",
   company: "Nalsoft",
   location: "Hyderabad, Telangana, India",
+  timezone: "Asia/Kolkata",
   email: "saitejabusa34@gmail.com",
   linkedin: "https://linkedin.com/in/busa-saiteja",
   github: "https://github.com/BusaSaiTeja",
+  availability: "Open to Software Engineering Opportunities",
   typewriterRoles: [
     "Application Developer @ Nalsoft",
-    "Flutter & Mobile App Specialist",
+    "Flutter & Mobile Engineer",
     "Oracle APEX & PL/SQL Developer",
-    "React & Full-Stack Web Engineer",
-    "Software Engineer & Problem Solver"
+    "React & Full-Stack Web Developer"
   ],
+  heroSummary:
+    "Building production cross-platform mobile applications and enterprise web systems with Flutter, Oracle APEX, React, and PL/SQL—grounded in a 9.38 CGPA Computer Science foundation from Vasavi College of Engineering.",
   bio: [
-    "Computer Science Engineer at Vasavi College of Engineering (9.38 CGPA) and Application Developer at Nalsoft.",
-    "I build scalable enterprise applications and cross-platform mobile solutions using Flutter, Oracle APEX, React, and PL/SQL—focused on clean architecture and high-performance code."
+    "Computer Science Engineer from Vasavi College of Engineering (9.38 CGPA) currently working as an Application Developer at Nalsoft in Hyderabad.",
+    "My day-to-day engineering spans mobile clients in Flutter & Dart, enterprise data portals in Oracle APEX & PL/SQL, and modular web interfaces in React—prioritizing clean schema design, predictable state management, and reliable API contracts."
   ],
   heroStats: [
-    { label: "CGPA (Vasavi CSE)", value: 9.38, isDecimal: true, color: "gold" },
-    { label: "Industry Exp. (Nalsoft)", value: 1, suffix: "+", color: "cyan" },
-    { label: "Featured Projects", value: 3, suffix: "+", color: "indigo" },
-    { label: "Certifications (Elite)", value: 4, suffix: "+", color: "emerald" }
+    { label: "CGPA (Vasavi CSE)", value: 9.38, isDecimal: true, color: "amber" },
+    { label: "Years Industry Exp.", value: 1, suffix: "+", color: "cyan" },
+    { label: "Core Production Apps", value: 3, suffix: "+", color: "slate" },
+    { label: "Elite Certifications", value: 4, suffix: "+", color: "emerald" }
   ],
   aboutHighlights: [
-    { icon: "fas fa-building", title: "Nalsoft Developer", subtitle: "Enterprise & Mobile" },
+    { icon: "fas fa-building", title: "Nalsoft", subtitle: "Application Developer" },
     { icon: "fas fa-graduation-cap", title: "9.38 / 10.0 CGPA", subtitle: "Vasavi CSE Distinction" },
-    { icon: "fas fa-trophy", title: "2x Hackathon Finalist", subtitle: "Top 5% Competitive Rank" },
-    { icon: "fas fa-certificate", title: "Elite Certifications", subtitle: "NPTEL IIT Ropar & Kharagpur" }
-  ]
+    { icon: "fas fa-trophy", title: "2x Hackathon Finalist", subtitle: "Top 5% & Top 10 Finish" },
+    { icon: "fas fa-award", title: "IIT NPTEL Elite", subtitle: "Python (86%) & C (80%)" }
+  ],
+  specOverview: {
+    status: "Active · Production Engineering",
+    focus: ["Cross-Platform Mobile", "Enterprise APEX Portals", "REST / ORDS Integration"],
+    primaryStack: ["Flutter", "Dart", "Oracle APEX", "PL/SQL", "React.js", "Python"],
+    languages: ["Dart", "PL/SQL", "JavaScript", "Python", "Java", "C / C++"]
+  }
 };
 
 export const experienceData = [
@@ -38,39 +48,43 @@ export const experienceData = [
     role: "Application Developer",
     company: "Nalsoft",
     location: "Hyderabad, India",
-    type: "Full-Time | Present",
-    description:
-      "Engineering and delivering end-to-end enterprise applications, mobile solutions, and automated business workflows. Collaborating across the software development lifecycle from requirements gathering to database schema design, UI implementation, and system integration.",
+    type: "Full-Time · Present",
+    summary:
+      "Engineering end-to-end enterprise software, cross-platform mobile clients, and automated business workflows across the full SDLC—from relational schema modeling and ORDS API contracts to UI delivery.",
     achievements: [
       {
-        title: "Cross-Platform Mobile Applications (Flutter & Dart):",
-        detail: "Designed and developed high-performance mobile applications for enterprise client operations, ensuring smooth 60fps UI rendering, responsive state management, and offline data handling."
+        domain: "Mobile Engineering",
+        title: "Cross-Platform Mobile Applications (Flutter & Dart)",
+        detail:
+          "Designed and shipped production mobile applications for enterprise client operations with smooth 60fps UI rendering, structured state management, and offline-capable draft workflows."
       },
       {
-        title: "Enterprise Web Portals (Oracle APEX & PL/SQL):",
-        detail: "Built robust business portals, dynamic data reporting dashboards, and automated approval workflows utilizing Oracle APEX and relational Oracle Database engines."
+        domain: "Enterprise Web",
+        title: "Enterprise Web Portals (Oracle APEX & PL/SQL)",
+        detail:
+          "Built multi-step business portals, dynamic reporting dashboards, and automated approval engines backed by Oracle Database."
       },
       {
-        title: "Full-Stack Frontend & API Integration:",
-        detail: "Implemented modular user interface components with React.js and integrated secure RESTful Web Services / ORDS for seamless client-server communication."
+        domain: "Frontend & APIs",
+        title: "Full-Stack UI & ORDS Integration",
+        detail:
+          "Implemented modular React.js components and integrated secure Oracle REST Data Services (ORDS) JSON endpoints for client-server synchronization."
       },
       {
-        title: "Database Architecture & Security:",
-        detail: "Authored optimized SQL queries, complex stored procedures, packages, and database triggers; implemented granular Role-Based Access Control (RBAC) to enforce enterprise security standards."
-      },
-      {
-        title: "Agile Engineering & Version Control:",
-        detail: "Actively contributed to sprint planning, technical documentation, code reviews, and Git repository workflows."
+        domain: "Data & Security",
+        title: "Database Architecture & RBAC",
+        detail:
+          "Authored tuned SQL queries, stored PL/SQL packages, and audit triggers alongside granular Role-Based Access Control (RBAC)."
       }
     ],
     techStack: [
-      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-flutter" },
-      { name: "Oracle APEX", icon: "fas fa-database", highlight: "highlight-apex" },
+      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-cyan" },
+      { name: "Oracle APEX", icon: "fas fa-database", highlight: "highlight-amber" },
       { name: "React.js", icon: "fab fa-react" },
       { name: "Dart", icon: "fas fa-code" },
       { name: "PL/SQL", icon: "fas fa-table" },
-      { name: "Oracle Database", icon: "fas fa-server" },
-      { name: "REST APIs", icon: "fas fa-network-wired" },
+      { name: "Oracle DB", icon: "fas fa-server" },
+      { name: "ORDS REST APIs", icon: "fas fa-network-wired" },
       { name: "Git", icon: "fab fa-git-alt" }
     ]
   }
@@ -79,100 +93,127 @@ export const experienceData = [
 export const projectsData = [
   {
     id: "timesheets-app",
+    featured: true,
     title: "Timesheets Enterprise Mobile & Web Application",
     category: "Enterprise & Mobile",
-    bannerClass: "nalsoft-banner",
+    year: "Nalsoft · Production",
     bannerIcon: "fas fa-clock-rotate-left",
     description:
-      "An end-to-end enterprise timesheet tracking, logging, and approval application engineered for our company utilizing a responsive Flutter mobile client and an Oracle APEX / PL/SQL backend integrated via secure RESTful APIs (ORDS).",
+      "An end-to-end enterprise timesheet logging, validation, and multi-tier approval platform pairing a responsive Flutter mobile client with an Oracle APEX & PL/SQL backend via ORDS RESTful APIs.",
+    architectureFlow: [
+      { label: "Flutter Client", sub: "Offline Drafts & Task Logging", icon: "fas fa-mobile-screen" },
+      { label: "ORDS REST API", sub: "Authenticated JSON Layer", icon: "fas fa-network-wired" },
+      { label: "Oracle APEX & PL/SQL", sub: "Approval Engine & Audit DB", icon: "fas fa-database" }
+    ],
+    problem:
+      "Field and office teams needed a frictionless way to log daily project hours—even with intermittent connectivity—while enforcing manager approvals and database-level compliance checks.",
+    solution:
+      "Built a dual-surface architecture: a Flutter mobile client with local draft persistence and clean weekly entry views, synchronized over ORDS REST endpoints to PL/SQL validation packages and an Oracle APEX manager portal.",
     features: [
-      { label: "Mobile Time Tracking (Flutter)", desc: "Intuitive task logging, weekly hour submission, and local offline draft storage." },
-      { label: "Oracle APEX & RESTful APIs (ORDS)", desc: "Secure JSON endpoints connecting mobile frontends with Oracle Database." },
-      { label: "Manager Review & Approvals", desc: "Automated multi-tier approval workflows with real-time status transitions." },
-      { label: "Automated PL/SQL Logic", desc: "Stored packages, audit logging, validation triggers, and compliance reporting." }
+      { label: "Offline-First Drafts (Flutter)", desc: "Intuitive daily task logging, weekly hour rollups, and local offline draft storage before sync." },
+      { label: "ORDS JSON Endpoints", desc: "Authenticated RESTful services bridging Flutter clients cleanly with Oracle Database." },
+      { label: "Multi-Tier Approvals", desc: "Role-gated manager review queues with real-time status transitions." },
+      { label: "PL/SQL Integrity Layer", desc: "Stored packages, validation triggers, and automated audit trail logging." }
     ],
     techTags: [
-      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-flutter" },
-      { name: "Oracle APEX", icon: "fas fa-database", highlight: "highlight-apex" },
+      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-cyan" },
+      { name: "Oracle APEX", icon: "fas fa-database", highlight: "highlight-amber" },
       { name: "Dart", icon: "fas fa-code" },
       { name: "PL/SQL", icon: "fas fa-table" },
-      { name: "REST APIs (ORDS)", icon: "fas fa-network-wired" },
+      { name: "ORDS REST APIs", icon: "fas fa-network-wired" },
       { name: "Oracle DB", icon: "fas fa-server" }
     ],
-    primaryLink: { label: "Experience Details", href: "#experience", icon: "fas fa-briefcase" }
+    primaryLink: { label: "View Role Context", href: "#experience", icon: "fas fa-briefcase" }
   },
   {
     id: "campus-lost-found",
+    featured: false,
     title: "Campus Lost and Found Portal",
-    category: "Web Application",
-    bannerClass: "forum-banner",
+    category: "Full-Stack Web",
+    year: "University Platform",
     bannerIcon: "fas fa-magnifying-glass-location",
     description:
-      "A centralized campus utility web platform that enables university students and staff to post, search, match, and reclaim lost or found items with secure proof verification, image uploads, and real-time claim status tracking.",
+      "Centralized campus utility platform enabling students and staff to report, search, match, and reclaim lost or found items with proof verification and moderation workflows.",
+    problem:
+      "Lost items on campus were scattered across informal chat groups with no structured search, ownership verification, or status tracking.",
+    solution:
+      "Engineered a Flask + MySQL web platform with category indexing, location tags, image attachments, and an admin verification flow before item handover.",
     features: [
-      { label: "Item Listing & Categorization", desc: "Filter items by category (Electronics, IDs, Wallets, Books) and status." },
-      { label: "Claim & Verification System", desc: "Secure verification workflow allowing rightful owners to submit proof of ownership." },
-      { label: "Image Upload & Fast Search", desc: "Indexed search with image previews and location tags across campus buildings." },
-      { label: "Admin Moderation Dashboard", desc: "Controls for verifying claims, preventing duplicates, and closing resolved cases." }
+      { label: "Categorized Search", desc: "Filter by Electronics, IDs, Wallets, Books, and campus building tags." },
+      { label: "Ownership Verification", desc: "Structured claim submission requiring proof details before approval." },
+      { label: "Image Previews", desc: "Fast visual matching with uploaded item photos and status badges." },
+      { label: "Moderation Controls", desc: "Admin dashboard to verify claims, prevent duplicates, and close cases." }
     ],
     techTags: [
       { name: "Python", icon: "fab fa-python" },
       { name: "Flask", icon: "fas fa-flask" },
       { name: "MySQL", icon: "fas fa-database" },
-      { name: "HTML5/CSS3", icon: "fab fa-html5" },
       { name: "JavaScript", icon: "fab fa-js" },
+      { name: "HTML5 / CSS3", icon: "fab fa-html5" },
       { name: "Bootstrap", icon: "fab fa-bootstrap" }
     ],
-    primaryLink: { label: "View Repository", href: "https://github.com/BusaSaiTeja", icon: "fab fa-github", external: true }
+    primaryLink: { label: "GitHub Profile", href: "https://github.com/BusaSaiTeja", icon: "fab fa-github", external: true }
   },
   {
     id: "crime-reporting-app",
-    title: "Crime Reporting & Public Safety Application",
-    category: "Public Safety & Mobile",
-    bannerClass: "drl-banner",
+    featured: false,
+    title: "Crime Reporting & Public Safety App",
+    category: "Civic Safety & Mobile",
+    year: "Mobile + API",
     bannerIcon: "fas fa-shield-halved",
     description:
-      "A secure civic safety and incident reporting system that empowers citizens to report emergencies and incidents with location coordinates, multimedia evidence, and anonymous options, paired with a dispatch tracking interface.",
+      "Civic incident reporting mobile application enabling citizens to submit emergency reports with GPS coordinates, multimedia evidence, and optional anonymity alongside a dispatch feed.",
+    problem:
+      "Citizens lacked a fast mobile channel to attach exact geolocation and photo evidence while tracking case progress transparently.",
+    solution:
+      "Paired a cross-platform Flutter client with a Python/Flask REST backend and MySQL store to capture GPS-tagged incidents, support anonymous submissions, and track triage status.",
     features: [
-      { label: "Incident Logging & Geolocation", desc: "Instant GPS tagging and categorization (theft, emergency, vandalism)." },
-      { label: "Anonymous & Secure Filing", desc: "Privacy-first report submission with photo/evidence uploads." },
-      { label: "Real-Time Status Tracking", desc: "Live status indicators (Reported, Under Investigation, Resolved)." },
-      { label: "Admin Triage & Dispatch Portal", desc: "Prioritized incident feeds and resolution workflow management." }
+      { label: "GPS Incident Tagging", desc: "Captures coordinates and incident category (emergency, theft, vandalism)." },
+      { label: "Anonymous Filing", desc: "Privacy-first submission path with secure multimedia evidence upload." },
+      { label: "Status Lifecycle", desc: "Live progression across Reported, Under Investigation, and Resolved." },
+      { label: "Triage Dispatch Feed", desc: "Prioritized admin queue for rapid incident review and assignment." }
     ],
     techTags: [
-      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-flutter" },
+      { name: "Flutter", icon: "fas fa-mobile-alt", highlight: "highlight-cyan" },
       { name: "Python / Flask", icon: "fab fa-python" },
       { name: "MySQL", icon: "fas fa-database" },
       { name: "Geolocation", icon: "fas fa-map-location-dot" },
       { name: "REST APIs", icon: "fas fa-network-wired" }
     ],
-    primaryLink: { label: "View Repository", href: "https://github.com/BusaSaiTeja", icon: "fab fa-github", external: true }
+    primaryLink: { label: "GitHub Profile", href: "https://github.com/BusaSaiTeja", icon: "fab fa-github", external: true }
   }
+];
+
+export const skillFilterGroups = [
+  { id: "all", label: "All Domains" },
+  { id: "mobile-web", label: "Mobile & Web" },
+  { id: "enterprise-backend", label: "Enterprise & Backend" },
+  { id: "cs-tools", label: "Core CS & Tooling" }
 ];
 
 export const skillsMatrixData = [
   {
     domain: "Mobile & Cross-Platform",
-    subtitle: "Production & Enterprise Apps",
+    subtitle: "Production client applications",
+    group: "mobile-web",
     icon: "fas fa-mobile-screen",
-    footerText: "Actively building client mobile solutions at Nalsoft",
     skills: [
-      { name: "Flutter", icon: "fas fa-mobile-alt", prominent: true },
-      { name: "Dart", icon: "fas fa-code", prominent: true },
-      { name: "State Management (Provider/Bloc)" },
+      { name: "Flutter", icon: "fas fa-mobile-alt", tier: "cyan" },
+      { name: "Dart", icon: "fas fa-code", tier: "cyan" },
+      { name: "Provider / BLoC State" },
+      { name: "Offline Draft Persistence" },
       { name: "Android Studio" },
-      { name: "Cross-Platform UI" },
       { name: "Mobile REST Integration" }
     ]
   },
   {
     domain: "Enterprise & Low-Code",
-    subtitle: "Portals, Data & Automation",
+    subtitle: "Portals, workflows & automation",
+    group: "enterprise-backend",
     icon: "fas fa-database",
-    footerText: "Core enterprise stack utilized at Nalsoft",
     skills: [
-      { name: "Oracle APEX", icon: "fas fa-cubes", prominentApex: true },
-      { name: "PL/SQL", icon: "fas fa-server", prominentApex: true },
+      { name: "Oracle APEX", icon: "fas fa-cubes", tier: "amber" },
+      { name: "PL/SQL", icon: "fas fa-server", tier: "amber" },
       { name: "Oracle Database" },
       { name: "Stored Packages & Triggers" },
       { name: "ORDS (REST Services)" },
@@ -181,27 +222,27 @@ export const skillsMatrixData = [
   },
   {
     domain: "Frontend & Modern Web",
-    subtitle: "Responsive & Component UI",
+    subtitle: "Component & responsive UI",
+    group: "mobile-web",
     icon: "fas fa-globe",
-    footerText: "Modern web standards & modular components",
     skills: [
-      { name: "React.js", icon: "fab fa-react", prominent: true },
+      { name: "React.js", icon: "fab fa-react", tier: "cyan" },
       { name: "JavaScript (ES6+)", icon: "fab fa-js" },
       { name: "HTML5 & CSS3", icon: "fab fa-html5" },
       { name: "SCSS / SASS" },
-      { name: "Responsive Web Design" },
+      { name: "Responsive Layouts" },
       { name: "Bootstrap" }
     ]
   },
   {
-    domain: "Backend & Cloud Databases",
-    subtitle: "APIs, Relational & NoSQL",
+    domain: "Backend & Databases",
+    subtitle: "APIs, relational & NoSQL",
+    group: "enterprise-backend",
     icon: "fas fa-cloud",
-    footerText: "Secure API development & database design",
     skills: [
-      { name: "Python (Flask)", icon: "fab fa-python", prominent: true },
-      { name: "Firebase Firestore", icon: "fas fa-fire" },
+      { name: "Python (Flask)", icon: "fab fa-python", tier: "cyan" },
       { name: "MySQL", icon: "fas fa-database" },
+      { name: "Firebase Firestore", icon: "fas fa-fire" },
       { name: "RESTful API Design" },
       { name: "Schema Normalization" },
       { name: "Postman Testing" }
@@ -209,9 +250,9 @@ export const skillsMatrixData = [
   },
   {
     domain: "Core Languages & DSA",
-    subtitle: "Algorithms & Object-Oriented Design",
+    subtitle: "Algorithms & OOP foundations",
+    group: "cs-tools",
     icon: "fas fa-code",
-    footerText: "Rigorous CS fundamentals & algorithmic problem solving",
     skills: [
       { name: "Java (OOP)", icon: "fab fa-java" },
       { name: "C++ & C", icon: "fas fa-file-code" },
@@ -222,17 +263,17 @@ export const skillsMatrixData = [
     ]
   },
   {
-    domain: "Tools & Engineering Practices",
-    subtitle: "DevOps & Collaboration",
+    domain: "Tooling & Engineering",
+    subtitle: "Workflows & quality practices",
+    group: "cs-tools",
     icon: "fas fa-toolbox",
-    footerText: "Clean code and collaborative development practices",
     skills: [
       { name: "Git & GitHub", icon: "fab fa-git-alt" },
       { name: "VS Code" },
       { name: "Oracle SQL Developer" },
       { name: "Linux / Bash CLI" },
-      { name: "Agile / Scrum Methods" },
-      { name: "Code Reviews & Quality" }
+      { name: "Agile / Scrum" },
+      { name: "Code Reviews" }
     ]
   }
 ];
@@ -240,73 +281,77 @@ export const skillsMatrixData = [
 export const educationData = [
   {
     degree: "B.E. in Computer Science and Engineering",
-    school: "Vasavi College of Engineering, Hyderabad (Affiliated to Osmania University)",
-    year: "2022 - 2026",
-    score: "CGPA: 9.38 / 10.00 (Distinction Rank)",
+    school: "Vasavi College of Engineering, Hyderabad (Osmania University)",
+    year: "2022 – 2026",
+    score: "CGPA: 9.38 / 10.00 (Distinction)",
     coursework: [
       "Data Structures & Algorithms",
       "DBMS",
       "Operating Systems",
       "Computer Networks",
-      "Object-Oriented Programming (Java/C++)",
+      "OOP (Java/C++)",
       "Software Engineering",
       "Web Technologies"
     ]
   },
   {
-    degree: "Pre-University (TSBIE - MPC)",
+    degree: "Pre-University (TSBIE · MPC)",
     school: "Trinity Junior College",
-    year: "2020 - 2022",
-    score: "Grade: 98.7% (Mathematics, Physics, Chemistry)"
+    year: "2020 – 2022",
+    score: "98.7% (Mathematics, Physics, Chemistry)"
   },
   {
     degree: "Secondary School Certificate (SSC)",
     school: "Telangana State Model School",
-    year: "March 2020",
-    score: "GPA: 10.0 / 10.0 (Perfect Score)"
+    year: "2020",
+    score: "GPA: 10.0 / 10.0"
   }
 ];
 
 export const certificationsData = [
   {
     title: "Python Programming",
-    issuer: "NPTEL (IIT Ropar)",
-    scoreBadge: "Score: 86% (Elite)",
+    issuer: "NPTEL · IIT Ropar",
+    scoreBadge: "86% · Elite",
     icon: "fab fa-python",
-    description: "Core Python, data structures, control flow, functions, algorithm design, and algorithmic problem solving."
+    description: "Core Python, data structures, algorithm design, and structured problem solving."
   },
   {
     title: "C Programming",
-    issuer: "NPTEL (IIT Kharagpur)",
-    scoreBadge: "Score: 80% (Elite)",
+    issuer: "NPTEL · IIT Kharagpur",
+    scoreBadge: "80% · Elite",
     icon: "fas fa-code",
-    description: "Pointers, memory management, dynamic structures, low-level data access, and core algorithmic logic."
+    description: "Pointers, dynamic memory management, low-level data structures, and algorithmic logic."
   },
   {
     title: "Python Foundation",
     issuer: "Infosys Springboard",
-    scoreBadge: "Score: 83%",
+    scoreBadge: "83%",
     icon: "fab fa-python",
-    description: "Object-oriented paradigms, standard libraries, error handling, modular programming, and file operations."
+    description: "Object-oriented paradigms, standard libraries, error handling, and modular design."
   },
   {
     title: "Java Foundation",
     issuer: "Infosys Springboard",
-    scoreBadge: "Score: 87%",
+    scoreBadge: "87%",
     icon: "fab fa-java",
-    description: "Java OOP principles, class design, encapsulation, inheritance, polymorphism, and application architecture."
+    description: "Java OOP principles, encapsulation, inheritance, polymorphism, and class architecture."
   }
 ];
 
 export const achievementsData = [
   {
-    title: "Finalist - Tech Saviskaar Hackathon",
+    title: "Finalist — Tech Saviskaar Hackathon",
+    rank: "Top 10 / 200+ Teams",
     icon: "fas fa-trophy",
-    description: "Ranked in the Top 10 teams out of 200+ participating teams across universities for architecting and presenting an innovative technology prototype."
+    description:
+      "Placed in the Top 10 among 200+ competing university teams for architecting and demoing a functional technology prototype."
   },
   {
-    title: "Finalist - Tech Hacks Hackathon",
+    title: "Finalist — Tech Hacks Hackathon",
+    rank: "Top 5% / 150+ Teams",
     icon: "fas fa-medal",
-    description: "Ranked in the Top 5% among 150+ teams, successfully developing and demonstrating a functional working prototype to technical jury panels."
+    description:
+      "Ranked in the Top 5% out of 150+ teams, building and presenting a live working prototype to technical jury panels."
   }
 ];

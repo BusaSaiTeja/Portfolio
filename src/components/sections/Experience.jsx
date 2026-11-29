@@ -6,55 +6,59 @@ export function Experience() {
     <section id="experience" className="experience">
       <div className="container">
         <div className="section-header" data-aos="fade-up">
-          <h2 className="section-title">
-            Work <span className="gradient-text">Experience</span>
-          </h2>
+          <div className="section-heading-group">
+            <span className="section-eyebrow">01 / Experience</span>
+            <h2 className="section-title">Work Experience</h2>
+          </div>
           <p className="section-subtitle">
-            Real-world software engineering, enterprise deployments, and cross-platform application delivery.
+            Production software delivery across cross-platform mobile apps, enterprise Oracle APEX portals, and relational database architecture.
           </p>
         </div>
 
         <div className="timeline">
-          {experienceData.map((exp, index) => (
-            <div key={index} className="timeline-item" data-aos="fade-up">
-              <div className="timeline-dot cyan-dot"></div>
+          {experienceData.map((exp) => (
+            <article key={exp.company} className="timeline-item" data-aos="fade-up">
+              <div className="timeline-dot" aria-hidden="true"></div>
               <div className="experience-card">
                 <div className="experience-header">
                   <div className="exp-role-company">
                     <h3>{exp.role}</h3>
                     <div className="exp-company">
-                      <i className="fas fa-building"></i>
+                      <i className="fas fa-building" aria-hidden="true"></i>
                       <span>{exp.company}</span>
-                      <span style={{ color: 'var(--text-dim)', fontSize: '0.9rem' }}>
-                        ({exp.location})
-                      </span>
+                      <span className="exp-location">· {exp.location}</span>
                     </div>
                   </div>
                   <div className="exp-meta-badge">
-                    <span className="exp-badge current">{exp.type}</span>
+                    <span className="exp-badge current">
+                      <span className="exp-live-dot" aria-hidden="true"></span>
+                      {exp.type}
+                    </span>
                   </div>
                 </div>
 
-                <p className="exp-description">{exp.description}</p>
+                <p className="exp-description">{exp.summary}</p>
 
-                <ul className="exp-achievements">
-                  {exp.achievements.map((item, i) => (
-                    <li key={i}>
-                      <strong>{item.title}</strong> {item.detail}
-                    </li>
+                <div className="exp-impact-grid">
+                  {exp.achievements.map((item) => (
+                    <div key={item.title} className="exp-impact-card">
+                      <span className="exp-impact-domain">{item.domain}</span>
+                      <h4>{item.title}</h4>
+                      <p>{item.detail}</p>
+                    </div>
                   ))}
-                </ul>
+                </div>
 
                 <div className="exp-tech-stack">
-                  {exp.techStack.map((tech, i) => (
-                    <span key={i} className={`tech-pill ${tech.highlight || ''}`}>
-                      {tech.icon && <i className={tech.icon}></i>}
+                  {exp.techStack.map((tech) => (
+                    <span key={tech.name} className={`tech-pill ${tech.highlight || ''}`}>
+                      {tech.icon && <i className={tech.icon} aria-hidden="true"></i>}
                       {tech.name}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
