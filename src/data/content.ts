@@ -226,7 +226,7 @@ export const content = {
   ],
   boot: ['> connecting to oracle_apex...', '> compiling flutter widgets...', '> hello, world.'],
   hero: {
-    descriptor: 'Application developer / Software engineer', scroll: 'Scroll to explore', diagramA: '01 / Data layer', diagramB: '02 / Interface layer',
+    descriptor: 'Application developer / Software engineer', scroll: 'Scroll to explore', ctaPrimary: 'View selected work', ctaSecondary: 'Get in touch', diagramA: '01 / Data layer', diagramB: '02 / Interface layer',
     mobileArtwork: ['hero-timesheets.webp', 'hero-logspad.webp'],
     coordinate: '17.39° N / 78.49° E', captions: ['schema.apex', 'client.flutter'],
     schema: ['SELECT task, hours', 'FROM timesheet_entries', 'WHERE status = :status;'],
@@ -235,10 +235,11 @@ export const content = {
   sections: {
     about: { label: '01 / About', title: 'The short version', facts: ['Based in', 'Currently', 'Education'] },
     experience: { label: '02 / Experience', title: 'Work', current: 'Current role' },
-    projects: { label: '03 / Projects', title: 'Selected Work', instruction: 'Click a device.', desk: 'Desk view', list: 'List view', phone: 'Mobile apps', laptop: 'Web & enterprise', notebook: 'Other things I’ve built', count: 'projects', single: 'project', slots: 'slots', singleSlot: 'slot', open: 'OPEN', back: 'Back to desk', home: 'Back to device home', phoneHome: 'App library', browserHome: 'Project browser', sampleUrl: 'portfolio.example/work/', browserInstruction: 'Choose a project tab.', closeWindow: 'Close window', minimize: 'Minimize window', enlarge: 'Toggle larger window', projectList: 'Project list', role: 'My role', problem: 'Problem', solution: 'What I built', architecture: 'Architecture', metrics: 'Key metrics', live: 'Live', store: 'Store', source: 'GitHub', results: 'Evaluation results', timeZone: 'Asia/Kolkata' },
+    projects: { label: '03 / Projects', title: 'Selected Work', instruction: 'Click a device.', mobileInstruction: 'Choose a category.', desk: 'Desk view', list: 'List view', phone: 'Mobile apps', laptop: 'Web & enterprise', notebook: 'Other things I’ve built', count: 'projects', single: 'project', slots: 'slots', singleSlot: 'slot', open: 'OPEN', back: 'Back to desk', home: 'Back to device home', phoneHome: 'App library', browserHome: 'Project browser', sampleUrl: 'busasaiteja.github.io/work/', browserInstruction: 'Choose a project tab.', closeWindow: 'Close window', minimize: 'Minimize window', enlarge: 'Toggle larger window', projectList: 'Project list', role: 'My role', problem: 'Problem', solution: 'What I built', architecture: 'Architecture', metrics: 'Key metrics', live: 'Live', store: 'Store', source: 'GitHub', results: 'Evaluation results', timeZone: 'Asia/Kolkata' },
     skills: {
-      label: '03 / Capabilities', title: 'Technical Matrix', caption: 'Tools and technologies grouped by engineering domain and active production usage.',
+      label: '04 / Capabilities', title: 'Technical Matrix', caption: 'Tools and technologies grouped by engineering domain and active production usage.',
       filterLabel: 'Filter skills by engineering domain', filters: skillFilters,
+      legend: { cyan: 'Primary stack', amber: 'Enterprise core' },
     },
     education: { label: '05 / Education', title: 'Where it started' },
     certifications: { label: '06 / Credentials', title: 'Certifications', achievements: 'Hackathon results' },
@@ -263,7 +264,7 @@ export const content = {
   ],
   repos: { label: 'GitHub / Recently updated', endpoint: 'https://api.github.com/users/BusaSaiTeja/repos?sort=updated&direction=desc&per_page=6', loading: 'Loading repositories…', fallback: 'Explore public repositories on GitHub', pause: 'Pause repository marquee', play: 'Play repository marquee' },
   contact: {
-    name: 'Name', email: 'Email', message: 'Message', send: 'Send message', draft: 'Open email draft', pending: 'Sending…', success: 'Message sent. Thank you for reaching out.', error: 'Your message could not be sent. Try again or email me directly.',
+    name: 'Name', namePlaceholder: 'Your name', email: 'Email', emailPlaceholder: 'you@company.com', message: 'Message', messagePlaceholder: 'Tell me about your role, project, or idea…', send: 'Send message', draft: 'Open email draft', pending: 'Sending…', success: 'Message sent. Thank you for reaching out.', error: 'Your message could not be sent. Try again or email me directly.',
     invalid: 'Enter your name, a valid email address, and a message of at least 10 characters.', draftReady: 'Email draft opened. Send it from your email app.',
     setup: 'Formspree form ID', copy: 'Copy email address', copied: 'Copied ✓', clipboardError: 'Clipboard unavailable. Open email instead.',
     subject: 'Portfolio enquiry', github: 'GitHub', linkedin: 'LinkedIn', localTime: 'Hyderabad / IST', credit: 'Designed & built by Saiteja Busa © 2026', top: 'Back to top',

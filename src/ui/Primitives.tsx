@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentPropsWithoutRef, type PointerEvent } from 'react'
 import { content } from '../data/content'
+import { SCENE_BY_ID, type SceneId } from '../motion/sceneConfig'
 
 const reducedQuery = '(prefers-reduced-motion: reduce)'
 export const reducedMotion = () => window.matchMedia(reducedQuery).matches
@@ -43,6 +44,14 @@ export function Pending({ items }: { items?: string[] }) {
 export function SectionTitle({ section }: { section: keyof typeof content.sections }) {
   const { title, label } = content.sections[section]
   return <header className="section-heading"><p className="eyebrow">{label}</p><h2 id={`${section}-title`}>{title}<span aria-hidden="true">.</span></h2></header>
+}
+
+export function SceneBoundary({ id }: { id: SceneId }) {
+  const scene = SCENE_BY_ID[id]
+  return <>
+    <div className="scene-hairline" aria-hidden="true" />
+    <span className="scene-badge" aria-hidden="true">{scene.label}</span>
+  </>
 }
 
 export function pointAt(event: PointerEvent<HTMLElement>, strength = 1) {

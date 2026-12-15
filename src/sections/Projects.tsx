@@ -1,15 +1,24 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
-import { content } from '../data/content'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
+import { content, type Project } from '../data/content'
 import { motion } from '../motion/motion'
-import { Icon, SectionTitle, reducedMotion, useReducedMotion } from '../ui/Primitives'
-import { DeskIllustration, ProjectGlyph, type DeskDevice } from './DeskIllustration'
+import { SCENE_BY_ID } from '../motion/sceneConfig'
+import { Icon, SceneBoundary, SectionTitle, reducedMotion, useReducedMotion } from '../ui/Primitives'
+import { DeskIllustration, LaptopIdleScreen, PhoneIdleScreen, ProjectGlyph, type DeskDevice } from './DeskIllustration'
 import { ProjectCase, ProjectName } from './ProjectCase'
 import '../styles/desk.css'
 
-const { projects, sections: { projects: labels } } = content
-const deviceProjects = { phone: projects.filter(project => project.platform === 'mobile'), laptop: projects.filter(project => project.platform === 'web'), notebook: projects.filter(project => project.platform === 'other') }
+const { projects: allProjects, sections: { projects: labels } } = content
+const projects = allProjects.filter(project => !project.placeholder)
+const deviceProjects: Record<DeskDevice, Project[]> = {
+  phone: projects.filter(project => project.platform === 'mobile'),
+  laptop: projects.filter(project => project.platform === 'web'),
+  notebook: projects.filter(project => project.platform === 'other'),
+}
 const deviceTitle = { phone: labels.phone, laptop: labels.laptop, notebook: labels.notebook }
+const platformToDevice: Record<Project['platform'], DeskDevice> = { mobile: 'phone', web: 'laptop', other: 'notebook' }
+const platformTag: Record<Project['platform'], string> = { mobile: 'MOBILE', web: 'WEB', other: 'OTHER' }
 const clock = new Intl.DateTimeFormat('en-IN', { timeZone: labels.timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const demoStorageKey = 'portfolio:desk-demo'
 
 interface DeskRoute { device: DeskDevice; slug?: string }
 
@@ -32,6 +41,7 @@ function transformFrom(source: DOMRect, target: HTMLElement) {
 }
 
 function isSmall() { return matchMedia('(max-width: 767px)').matches }
+function isTouchOnly() { return matchMedia('(hover: none) and (pointer: coarse)').matches }
 
 function moveFocus(event: KeyboardEvent<HTMLElement>, columns: number) {
   const steps: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }
@@ -56,9 +66,16 @@ function trapFocus(event: KeyboardEvent<HTMLDialogElement>) {
 
 export function Projects() {
   const reduced = useReducedMotion()
-  const [view, setView] = useState<'desk' | 'list' | null>(null)
+  const [small, setSmall] = useState(isSmall)
+  const [view, setView] = useState<'desk' | 'list'>('desk')
   const [route, setRoute] = useState(readRoute)
   const [large, setLarge] = useState(false)
+  const [activeDevice, setActiveDevice] = useState<DeskDevice | null>(null)
+  const [highlightedNotebook, setHighlightedNotebook] = useState<string | null>(null)
+  const [hotspotsActive, setHotspotsActive] = useState(() => !reducedMotion())
+  const [demoPhase, setDemoPhase] = useState<'idle' | 'glide' | 'click' | 'zoom' | 'done'>('idle')
+  const [hintHighlight, setHintHighlight] = useState(false)
+
   const root = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const shell = useRef<HTMLDivElement>(null)
@@ -72,12 +89,44 @@ export function Projects() {
   const swipeStart = useRef(0)
   const ignoreTap = useRef(false)
   const outside = useRef(false)
-  const mode = view ?? (reduced ? 'list' : 'desk')
+  const interactedRef = useRef(false)
+  const demoTimers = useRef<number[]>([])
+
+  const mode = view
   const device = route?.device
   const slug = route?.slug
   const items = device ? deviceProjects[device] : []
   const selected = items.find(project => project.slug === slug)
 
+  const clearDemoTimers = useCallback(() => {
+    demoTimers.current.forEach(id => window.clearTimeout(id))
+    demoTimers.current = []
+  }, [])
+
+  const markInteracted = useCallback(() => {
+    if (interactedRef.current) return
+    interactedRef.current = true
+    clearDemoTimers()
+    setHotspotsActive(false)
+    setDemoPhase('done')
+    setHintHighlight(false)
+    try { sessionStorage.setItem(demoStorageKey, 'seen') } catch { /* Storage unavailable */ }
+  }, [clearDemoTimers])
+
+  useEffect(() => {
+    if (reduced) {
+      setHotspotsActive(false)
+      setDemoPhase('done')
+      clearDemoTimers()
+    }
+  }, [reduced, clearDemoTimers])
+
+  useEffect(() => {
+    const query = matchMedia('(max-width: 767px)')
+    const update = () => setSmall(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     const changed = () => setRoute(readRoute())
@@ -86,23 +135,58 @@ export function Projects() {
     return () => { window.removeEventListener('popstate', changed); window.removeEventListener('hashchange', changed) }
   }, [])
 
+  // Preload covers + start hotspot expiry timer + run one-time 3s intro demo on first viewport entry
   useEffect(() => {
-    if (reduced) return
-    let timer = 0
+    if (reduced || !root.current) return
+    let preloadTimer = 0
+    let hotspotStopTimer = 0
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
-      timer = window.setTimeout(() => {
+      observer.disconnect()
+
+      preloadTimer = window.setTimeout(() => {
         void import('gsap')
         for (const entries of Object.values(deviceProjects)) {
           const cover = entries.find(project => project.media.cover)?.media.cover
           if (cover) new Image().src = `${import.meta.env.BASE_URL}${cover.src}`
         }
       }, 900)
+
+      // Stop pulsing hotspots automatically after 3 loops of 8s (24s)
+      hotspotStopTimer = window.setTimeout(() => {
+        setHotspotsActive(false)
+      }, motion.hotspotMaxMs)
+
+      // One-time 3s demo (desktop non-touch, desk view, not yet interacted, once per session)
+      let alreadySeen = false
+      try { alreadySeen = sessionStorage.getItem(demoStorageKey) === 'seen' } catch { alreadySeen = false }
+      if (alreadySeen || interactedRef.current || isSmall() || isTouchOnly() || reducedMotion() || mode !== 'desk') {
+        setDemoPhase('done')
+        return
+      }
+
+      try { sessionStorage.setItem(demoStorageKey, 'seen') } catch { /* Storage unavailable */ }
+      setDemoPhase('glide')
+      const t1 = window.setTimeout(() => { if (!interactedRef.current) setDemoPhase('click') }, 1050)
+      const t2 = window.setTimeout(() => { if (!interactedRef.current) setDemoPhase('zoom') }, 1350)
+      const t3 = window.setTimeout(() => {
+        if (!interactedRef.current) {
+          setDemoPhase('done')
+          setHintHighlight(true)
+        }
+      }, 2200)
+      const t4 = window.setTimeout(() => setHintHighlight(false), motion.deskDemoMs)
+      demoTimers.current = [t1, t2, t3, t4]
+    }, { threshold: 0.3 })
+
+    observer.observe(root.current)
+    return () => {
       observer.disconnect()
-    })
-    observer.observe(root.current!)
-    return () => { observer.disconnect(); window.clearTimeout(timer) }
-  }, [reduced])
+      window.clearTimeout(preloadTimer)
+      window.clearTimeout(hotspotStopTimer)
+      clearDemoTimers()
+    }
+  }, [reduced, mode, clearDemoTimers])
 
   useLayoutEffect(() => {
     const modal = dialog.current!
@@ -162,16 +246,35 @@ export function Projects() {
   }, [device, slug])
 
   function openDevice(next: DeskDevice, event: MouseEvent<HTMLButtonElement>) {
+    if (!deviceProjects[next].length) return
+    markInteracted()
     trigger.current = event.currentTarget
     deskOrigin.current = isSmall() ? null : event.currentTarget.querySelector('.desk-screen')?.getBoundingClientRect() ?? null
-    history.pushState({ deskDepth: 1, deskReturn: location.hash || '#projects' }, '', deskHash({ device: next }))
+    const initialSlug = next === 'laptop' ? deviceProjects.laptop[0]?.slug : undefined
+    const nextRoute: DeskRoute = initialSlug ? { device: next, slug: initialSlug } : { device: next }
+    setHighlightedNotebook(null)
+    history.pushState({ deskDepth: 1, deskReturn: location.hash || '#projects' }, '', deskHash(nextRoute))
     setLarge(false)
-    setRoute({ device: next })
+    setRoute(nextRoute)
+  }
+
+  function openProjectFromStrip(project: Project, event: MouseEvent<HTMLButtonElement>) {
+    markInteracted()
+    const targetDevice = platformToDevice[project.platform]
+    trigger.current = event.currentTarget
+    const deskScreen = root.current?.querySelector<HTMLElement>(`[data-desk-device="${targetDevice}"] .desk-screen`)
+    deskOrigin.current = isSmall() ? null : deskScreen?.getBoundingClientRect() ?? null
+    setHighlightedNotebook(targetDevice === 'notebook' ? project.slug : null)
+    const nextRoute: DeskRoute = { device: targetDevice, slug: project.slug }
+    history.pushState({ deskDepth: 1, deskReturn: location.hash || '#projects' }, '', deskHash(nextRoute))
+    setLarge(false)
+    setRoute(nextRoute)
   }
 
   function select(next: string, source?: HTMLElement) {
     if (!device || slug === next || closing.current) return
     appOrigin.current = source?.querySelector('.desk-glyph')?.getBoundingClientRect() ?? null
+    if (device === 'notebook') setHighlightedNotebook(next)
     const nextRoute = { device, slug: next }
     if (slug) history.replaceState(history.state, '', deskHash(nextRoute))
     else history.pushState({ ...history.state, deskDepth: history.state?.deskDepth === 1 ? 2 : 0 }, '', deskHash(nextRoute))
@@ -201,12 +304,13 @@ export function Projects() {
 
   function up() {
     if (!device || closing.current) return
-    if (!slug) { void closeDesk(); return }
+    if (!slug || device === 'laptop') { void closeDesk(); return }
     restoreEntry.current = slug
+    if (device === 'notebook') setHighlightedNotebook(slug)
     if (history.state?.deskDepth === 2) history.back()
     else {
       const home = { device }
-      history.replaceState(null, '', deskHash(home))
+      history.replaceState(history.state, '', deskHash(home))
       setRoute(home)
     }
   }
@@ -217,16 +321,138 @@ export function Projects() {
     up()
   }
 
-  return <section id="projects" className="projects" aria-labelledby="projects-title" ref={root}>
-    <div className="wrap section-pad">
-      <div className="desk-heading">
-        <div><SectionTitle section="projects" />{mode === 'desk' && <p className="desk-instruction">{labels.instruction}</p>}</div>
-        <div className="desk-toggle" aria-label={labels.projectList}>
-          <button type="button" aria-pressed={mode === 'desk'} onClick={() => setView('desk')}>{labels.desk}</button>
-          <button type="button" aria-pressed={mode === 'list'} onClick={() => setView('list')}>{labels.list}</button>
+  const scene = SCENE_BY_ID.projects
+
+  return <section id="projects" className="projects" data-scene="projects" data-handoff={scene.handoff} aria-label={scene.ariaLabel} aria-labelledby="projects-title" ref={root}>
+    <SceneBoundary id="projects" />
+    <div className="scene-parallax-bg" aria-hidden="true" />
+    <div className="wrap section-pad" data-scene-content>
+      <div className="desk-heading" data-scene-block>
+        <div className="desk-heading-main">
+          <div className="desk-heading-row">
+            <SectionTitle section="projects" />
+            <div className="desk-heading-controls">
+              <span className="desk-project-total">{projects.length} projects</span>
+              <div className="desk-toggle" role="group" aria-label="Projects view mode">
+                <button type="button" aria-pressed={mode === 'desk'} onClick={() => { markInteracted(); setView('desk') }}>Desk</button>
+                <button type="button" aria-pressed={mode === 'list'} onClick={() => { markInteracted(); setView('list') }}>List</button>
+              </div>
+            </div>
+          </div>
+          {mode === 'desk' && (
+            <p className="desk-hint" data-highlight={hintHighlight}>
+              Tap the{' '}
+              <span className="desk-hint-device">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="7" y="2" width="10" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+                phone
+              </span>{' '}
+              for mobile apps, the{' '}
+              <span className="desk-hint-device">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M2 19h20" />
+                </svg>
+                laptop
+              </span>{' '}
+              for web &amp; enterprise work.
+            </p>
+          )}
         </div>
       </div>
-      {mode === 'desk' ? <DeskIllustration open={openDevice} /> : <div className="desk-list" aria-label={labels.projectList}>{projects.map(project => <ProjectCase key={project.slug} project={project} />)}</div>}
+
+      {mode === 'desk' && !small && (
+        <div data-scene-block>
+          <DeskIllustration
+            deviceProjects={deviceProjects}
+            activeDevice={activeDevice}
+            onHoverDevice={setActiveDevice}
+            onInteract={markInteracted}
+            showHotspots={hotspotsActive && !reduced}
+            demoPhase={demoPhase}
+            open={openDevice}
+          />
+        </div>
+      )}
+
+      {mode === 'desk' && small && (
+        <div className="desk-mobile-tiles" data-scene-block>
+          <button
+            type="button"
+            className="desk-mobile-tile"
+            data-desk-device="phone"
+            aria-haspopup="dialog"
+            aria-label={`Open mobile apps, ${deviceProjects.phone.length} ${deviceProjects.phone.length === 1 ? 'project' : 'projects'}`}
+            onClick={event => openDevice('phone', event)}
+          >
+            <span className="desk-mobile-tile-head">
+              <span className="desk-pill-step">01 MOBILE</span>
+              <strong>Mobile apps · {deviceProjects.phone.length}</strong>
+              <Icon name="right" size={16} />
+            </span>
+            <span className="desk-mobile-preview desk-mobile-preview-phone" aria-hidden="true">
+              <PhoneIdleScreen projects={deviceProjects.phone} />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="desk-mobile-tile"
+            data-desk-device="laptop"
+            aria-haspopup="dialog"
+            aria-label={`Open web & enterprise, ${deviceProjects.laptop.length} ${deviceProjects.laptop.length === 1 ? 'project' : 'projects'}`}
+            onClick={event => openDevice('laptop', event)}
+          >
+            <span className="desk-mobile-tile-head">
+              <span className="desk-pill-step">02 WEB</span>
+              <strong>Web &amp; enterprise · {deviceProjects.laptop.length}</strong>
+              <Icon name="right" size={16} />
+            </span>
+            <span className="desk-mobile-preview desk-mobile-preview-laptop" aria-hidden="true">
+              <LaptopIdleScreen projects={deviceProjects.laptop} paused={false} />
+            </span>
+          </button>
+        </div>
+      )}
+
+      <div className="project-strip" data-full-width={mode === 'list'} data-scene-block>
+        <div className="project-strip-head">
+          <h3 id="all-projects-heading">All projects</h3>
+          <span>{projects.length} shipped &amp; featured</span>
+        </div>
+        <div className="project-strip-grid" role="list" aria-labelledby="all-projects-heading">
+          {projects.map(project => {
+            const targetDevice = platformToDevice[project.platform]
+            const highlighted = activeDevice === targetDevice
+            return <button
+              key={project.slug}
+              type="button"
+              role="listitem"
+              className="project-strip-row"
+              data-platform={project.platform}
+              data-highlighted={highlighted}
+              data-cursor="open"
+              aria-haspopup="dialog"
+              aria-label={`Open ${project.name} (${platformTag[project.platform].toLowerCase()})`}
+              onMouseEnter={() => setActiveDevice(targetDevice)}
+              onMouseLeave={() => setActiveDevice(null)}
+              onFocus={() => setActiveDevice(targetDevice)}
+              onBlur={() => setActiveDevice(null)}
+              onClick={event => openProjectFromStrip(project, event)}
+            >
+              <div className="project-strip-top">
+                <span className="project-strip-tag" data-platform={project.platform}>{platformTag[project.platform]}</span>
+                <span className="project-strip-arrow" aria-hidden="true"><Icon name="right" size={15} /></span>
+              </div>
+              <strong className="project-strip-name">{project.name}</strong>
+              <p className="project-strip-pitch">{project.pitch}</p>
+              <ul className="project-strip-chips" aria-label="Technologies">
+                {project.stack.slice(0, 5).map(tech => <li key={tech}>{tech}</li>)}
+              </ul>
+            </button>
+          })}
+        </div>
+      </div>
     </div>
 
     <dialog ref={dialog} className="desk-dialog" aria-labelledby="desk-dialog-title" data-device={device} data-large={large} style={{ '--desk-zoom': `${motion.deskZoom}s` } as CSSProperties}
@@ -261,7 +487,7 @@ export function Projects() {
             <div className="desk-dock">{selected && <button className="icon-button" type="button" aria-label={labels.home} title={labels.home} onClick={up}><Icon name="left" size={16} /></button>}<span aria-hidden="true"><i /><i /><i /></span></div>
           </div>}
           {device === 'notebook' && <div className="desk-notebook-page">
-            {selected ? <><button type="button" className="text-link" onClick={up} data-desk-focus><Icon name="left" size={16} />{labels.home}</button><ProjectCase project={selected} /></> : <ul>{items.map(project => <li key={project.slug}><a className="text-link" data-entry={project.slug} data-desk-focus href={deskHash({ device, slug: project.slug })} onClick={event => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) { event.preventDefault(); select(project.slug) } }}><span><ProjectName project={project} /><small>{project.pitch}</small></span><Icon name="upRight" size={19} /></a></li>)}</ul>}
+            {selected ? <><button type="button" className="text-link" onClick={up} data-desk-focus><Icon name="left" size={16} />{labels.home}</button><ProjectCase project={selected} /></> : <ul>{items.map(project => <li key={project.slug} data-highlighted={highlightedNotebook === project.slug}><a className="text-link" data-entry={project.slug} data-desk-focus href={deskHash({ device, slug: project.slug })} onClick={event => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) { event.preventDefault(); select(project.slug) } }}><span><ProjectName project={project} /><small>{project.pitch}</small></span><Icon name="upRight" size={19} /></a></li>)}</ul>}
           </div>}
         </>}
       </div>

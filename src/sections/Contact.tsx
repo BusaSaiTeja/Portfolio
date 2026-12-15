@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 're
 import { AnimatePresence, m } from 'framer-motion'
 import { content } from '../data/content'
 import { motion } from '../motion/motion'
-import { Icon, MagneticLink, Pending, pointAt, resetPoint } from '../ui/Primitives'
+import { SCENE_BY_ID } from '../motion/sceneConfig'
+import { Icon, MagneticLink, Pending, SceneBoundary, pointAt, resetPoint } from '../ui/Primitives'
 import type { Jump } from '../ui/Navigation'
 
 const { contact: copy, profile } = content
@@ -61,10 +62,10 @@ function ContactForm() {
   const feedback = { idle: '', sending: '', sent: copy.success, invalid: copy.invalid, draft: copy.draftReady, error: copy.error }
   return <form className="contact-form" onSubmit={submit} aria-busy={state === 'sending'} data-mobile-reveal>
     <div className="form-pair">
-      <label>{copy.name}<input name="name" autoComplete="name" required maxLength={120} /></label>
-      <label>{copy.email}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+      <label>{copy.name}<input name="name" autoComplete="name" placeholder={copy.namePlaceholder} required maxLength={120} /></label>
+      <label>{copy.email}<input name="email" type="email" autoComplete="email" placeholder={copy.emailPlaceholder} required maxLength={254} /></label>
     </div>
-    <label>{copy.message}<textarea name="message" required minLength={10} maxLength={4000} rows={3} /></label>
+    <label>{copy.message}<textarea name="message" placeholder={copy.messagePlaceholder} required minLength={10} maxLength={4000} rows={3} /></label>
     <div className="form-foot"><m.button type="submit" className="send-button" whileTap={{ scale: .97 }} disabled={state === 'sending'}>{state === 'sending' ? copy.pending : endpoint ? copy.send : copy.draft}<Icon name="upRight" size={17} /></m.button><p role="status" className="form-status" data-state={state}>{feedback[state]}</p></div>
     {!endpoint && <Pending items={[copy.setup]} />}
   </form>
@@ -87,14 +88,16 @@ export function Contact({ jump }: { jump: Jump }) {
     jump('top')
   }
 
-  return <section id="contact" className="contact" aria-labelledby="contact-title">
-    <div className="contact-content wrap">
-      <div className="contact-heading" onPointerMove={event => pointAt(event)} onPointerLeave={resetPoint} data-mobile-reveal>
+  const scene = SCENE_BY_ID.contact
+  return <section id="contact" className="contact" data-scene="contact" data-handoff={scene.handoff} aria-label={scene.ariaLabel} aria-labelledby="contact-title">
+    <SceneBoundary id="contact" />
+    <div className="contact-content wrap" data-scene-content>
+      <div className="contact-heading" onPointerMove={event => pointAt(event)} onPointerLeave={resetPoint} data-scene-block>
         <p className="eyebrow">{content.sections.contact.label}</p>
         <h2 id="contact-title">{content.sections.contact.title}<span aria-hidden="true">.</span></h2>
       </div>
-      <div className="contact-grid">
-        <div className="contact-methods" data-mobile-reveal>
+      <div className="contact-grid" data-scene-block>
+        <div className="contact-methods">
           <p>{content.sections.contact.intro}</p>
           <m.button className="copy-email text-link" type="button" aria-label={`${copy.copy} ${profile.email}`} whileTap={{ scale: .97 }} onClick={copyEmail}>{profile.email}<Icon name="copy" size={16} /></m.button>
           <div className="copy-feedback" role="status"><AnimatePresence mode="wait">

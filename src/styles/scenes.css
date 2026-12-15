@@ -1,0 +1,228 @@
+.scene-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--scene-bg, var(--bg));
+  background-image: radial-gradient(
+    ellipse 64% 54% at var(--scene-glow-x, 80%) var(--scene-glow-y, 48%),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 64%
+  );
+}
+
+:root[data-theme='light'] .scene-backdrop {
+  background-image: radial-gradient(
+    ellipse 64% 54% at var(--scene-glow-x, 80%) var(--scene-glow-y, 48%),
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 64%
+  );
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+}
+
+main [data-scene] {
+  position: relative;
+  min-height: 100svh;
+  scroll-margin-top: 0;
+}
+
+main [data-scene]:not(#top):not(#contact):not(#education) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+main [data-scene='about'],
+main [data-scene='experience'],
+main [data-scene='projects'],
+main [data-scene='skills'],
+main [data-scene='education'],
+main [data-scene='certifications'],
+main [data-scene='contact'] {
+  overflow-x: clip;
+}
+
+.scene-hairline {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: 1px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.scene-badge {
+  position: absolute;
+  top: calc(var(--nav-height) + .85rem);
+  left: var(--gutter);
+  z-index: 7;
+  pointer-events: none;
+  padding: .28rem .52rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
+  font: 500 .64rem/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.scene-parallax-bg {
+  position: absolute;
+  inset: 0 -4%;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: clamp(48px, 7vw, 110px) 100%;
+  mask-image: linear-gradient(180deg, transparent, black 22% 78%, transparent);
+  opacity: .55;
+}
+
+/* Right-edge vertical scene indicator (desktop >= 1024px, hidden on Hero) */
+.scene-indicator {
+  position: fixed;
+  right: .6rem;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .5rem;
+  transition: opacity var(--quick) var(--ease), translate var(--quick) var(--ease);
+}
+
+.scene-indicator[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+  translate: 12px -50%;
+}
+
+.scene-indicator-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .4rem;
+  padding: .16rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.scene-indicator-pill {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 52%, transparent);
+  transition: height .32s var(--ease), background-color var(--quick), box-shadow var(--quick);
+}
+
+.scene-indicator-label {
+  padding: .18rem .36rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--secondary);
+  font: 500 .56rem/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition: opacity var(--quick) var(--ease), translate var(--quick) var(--ease), color var(--quick), border-color var(--quick);
+}
+
+.scene-indicator-item[data-active='true'] .scene-indicator-pill {
+  height: 22px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.scene-indicator-item[data-active='true'] .scene-indicator-label {
+  opacity: 1;
+  translate: 0 0;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+/* Remove stray floating "03 PROJECTS" tag over the Desk; keep hover tooltip only */
+#projects .scene-badge {
+  display: none;
+}
+
+.scene-indicator-item[data-scene-target='projects'][data-active='true']:not(:hover):not(:focus-visible) .scene-indicator-label {
+  opacity: 0;
+  translate: 6px 0;
+}
+
+.scene-indicator-item:is(:hover, :focus-visible) .scene-indicator-pill {
+  background: var(--accent);
+}
+
+.scene-indicator-item:is(:hover, :focus-visible) .scene-indicator-label {
+  opacity: 1;
+  translate: 0 0;
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+@media (max-width: 1023px) {
+  .scene-indicator {
+    display: none;
+  }
+}
+
+/* Mobile (< 768px): single handoff = fade + 24px rise (0.5s) on enter, hairline draw, no exit */
+@media (max-width: 767px) {
+  .scene-badge,
+  .scene-parallax-bg {
+    display: none;
+  }
+}
+
+.mobile-scenes [data-scene]:not(#top) [data-scene-content],
+.mobile-scenes [data-scene='education'] > .wrap {
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+
+.mobile-scenes [data-scene]:not(#top)[data-scene-entered='false']:not(:focus-within) [data-scene-content],
+.mobile-scenes [data-scene='education'][data-scene-entered='false']:not(:focus-within) > .wrap {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.mobile-scenes [data-scene]:not(#top)[data-scene-entered='true'] .scene-hairline {
+  transform: scaleX(1);
+  transition: transform .5s var(--ease);
+}
+
+/* Reduced motion: simple 200ms fade-in per scene, no pins/blur/curtain/snapping */
+.reduced-scenes .scene-badge,
+.reduced-scenes .scene-parallax-bg {
+  display: none;
+}
+
+.reduced-scenes .scene-hairline {
+  transform: scaleX(1);
+}
+
+.reduced-scenes [data-scene]:not(#top) {
+  transition: opacity 200ms ease-out !important;
+}
+
+.reduced-scenes [data-scene]:not(#top)[data-scene-entered='false']:not(:focus-within) {
+  opacity: 0;
+}
+
+.reduced-scenes [data-scene]:not(#top)[data-scene-entered='true'] {
+  opacity: 1;
+}

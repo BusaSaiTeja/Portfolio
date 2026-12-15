@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { AnimatePresence, m } from 'framer-motion'
 import { content } from '../data/content'
 import { motion } from '../motion/motion'
+import { SCENE_BY_ID } from '../motion/sceneConfig'
 import { Phone } from '../ui/Artwork'
 import { Icon, pointAt, resetPoint, useReducedMotion } from '../ui/Primitives'
 import type { Jump } from '../ui/Navigation'
@@ -61,7 +62,7 @@ export function Hero({ introReady, jump }: { introReady: boolean; jump: Jump }) 
 
   const roleLabel = `${profile.roleLine} / ${profile.specialties.join(', ')}`
 
-  return <section id="top" className="hero" aria-labelledby="hero-title" data-intro={introReady} style={{ '--mobile-letter-reveal': `${motion.mobileLetterReveal}s` } as CSSProperties}>
+  return <section id="top" className="hero" data-scene="top" data-handoff={SCENE_BY_ID.top.handoff} aria-label={SCENE_BY_ID.top.ariaLabel} aria-labelledby="hero-title" data-intro={introReady} style={{ '--mobile-letter-reveal': `${motion.mobileLetterReveal}s` } as CSSProperties}>
     <div className="hero-scene" onPointerMove={event => pointAt(event)} onPointerLeave={resetPoint}>
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-content wrap">
@@ -78,6 +79,10 @@ export function Hero({ introReady, jump }: { introReady: boolean; jump: Jump }) 
                   <span className="role-measure" ref={wordMeasure}>{profile.specialties[role]}</span>
                 </span><i className="role-caret" />
               </span>}
+            </div>
+            <div className="hero-actions">
+              <a href="#projects" className="hero-cta-primary" onClick={event => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) { event.preventDefault(); jump('projects') } }}>{hero.ctaPrimary}<Icon name="right" size={15} /></a>
+              <a href="#contact" className="hero-cta-secondary" onClick={event => { if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) { event.preventDefault(); jump('contact') } }}>{hero.ctaSecondary}</a>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { content, type Project } from '../data/content'
-import { Chips, Icon } from '../ui/Primitives'
+import { Chips, Icon, Pending } from '../ui/Primitives'
 import { ProjectGlyph } from './DeskIllustration'
 
 const labels = content.sections.projects
@@ -29,7 +29,7 @@ export function ProjectCase({ project }: { project: Project }) {
       {!!project.metrics.length && <div className="desk-metrics"><strong>{labels.metrics}</strong><ul>{project.metrics.map(metric => <li key={metric}>{metric}</li>)}</ul></div>}
       {!!screenshots.length && <div className="case-gallery">{screenshots.map(image => <img key={image.src} src={`${import.meta.env.BASE_URL}${image.src}`} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />)}</div>}
       {links.some(([url]) => url) && <div className="case-links">{links.map(([url, label]) => url && <a key={label} className="text-link" href={url} target="_blank" rel="noreferrer">{label}<Icon name="upRight" size={15} /></a>)}</div>}
-      {!!project.pending?.length && <ul className="pending">{project.pending.map(item => <li key={item}>[FILL: {item}]</li>)}</ul>}
+      <Pending items={project.pending} />
     </div>
   </article>
 }

@@ -1,12 +1,15 @@
 import { content } from '../data/content'
-import { Chips, Pending, SectionTitle } from '../ui/Primitives'
+import { SCENE_BY_ID } from '../motion/sceneConfig'
+import { Chips, Pending, SceneBoundary, SectionTitle } from '../ui/Primitives'
 
 export function Experience() {
-  return <section id="experience" className="experience" aria-labelledby="experience-title">
-    <div className="wrap section-pad">
-      <div data-mobile-reveal><SectionTitle section="experience" /></div>
-      <div className="work-timeline">
-        <svg className="timeline-line" aria-hidden="true" viewBox="0 0 2 100" preserveAspectRatio="none"><path d="M1 0v100" pathLength="1" /></svg>
+  const scene = SCENE_BY_ID.experience
+  return <section id="experience" className="experience" data-scene="experience" data-handoff={scene.handoff} aria-label={scene.ariaLabel} aria-labelledby="experience-title">
+    <SceneBoundary id="experience" />
+    <div className="wrap section-pad" data-scene-content>
+      <div data-scene-block><SectionTitle section="experience" /></div>
+      <div className="work-timeline" data-scene-block>
+        <span className="timeline-line" aria-hidden="true" />
         {content.experience.map((job, i) => <article key={`${job.company}-${job.role}`} className="work-entry" tabIndex={0} data-mobile-reveal>
           <i className="work-node" aria-hidden="true" />
           <div className="work-top"><span>{job.dates} · {job.location}</span>{i === 0 && <span className="work-current"><i />{content.sections.experience.current}</span>}</div>

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { content } from '../data/content'
+import { useScene } from '../context/SceneContext'
 
 export function Cursor() {
+  const { activeScene } = useScene()
   const element = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const query = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
@@ -37,5 +39,12 @@ export function Cursor() {
     window.addEventListener('blur', hide)
     return () => { hide(); document.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', hide); query.removeEventListener('change', hide); window.removeEventListener('blur', hide) }
   }, [])
-  return <div className="cursor" ref={element} aria-hidden="true"><i className="cursor-dot" /><div className="cursor-ring"><i /><span className="cursor-open">{content.sections.projects.open}</span></div></div>
+  return <div className="cursor" ref={element} aria-hidden="true">
+    <i className="cursor-dot" />
+    <div className="cursor-ring">
+      <i />
+      <span className="cursor-open">{content.sections.projects.open}</span>
+      {activeScene.cursorLabel && <span className="cursor-scene-label">{activeScene.cursorLabel}</span>}
+    </div>
+  </div>
 }
